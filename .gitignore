@@ -8,3 +8,8 @@ assets/img/pages/src/*
 assets/img/moumous/src/
 __pycache__/
 *.pyc
+
+# clés API
+.env
+.env.*
+!.env.example

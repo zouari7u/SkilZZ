@@ -2,12 +2,13 @@
   "name": "zkilz",
   "version": "0.1.0",
   "private": true,
-  "description": "ZkilZ — studio digital : sites, applications mobiles, SaaS et réseaux sociaux.",
+  "description": "ZkilZ : sites internet, applications mobiles et logiciels sur mesure.",
   "scripts": {
-    "dev": "npx --yes serve -l 4000 .",
-    "start": "npx --yes serve -l 4000 ."
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
   },
-  "dependencies": {
-    "@anthropic-ai/sdk": "latest"
+  "type": "module",
+  "engines": {
+    "node": ">=18"
   }
 }
