@@ -590,7 +590,4 @@ Avoid: text other than the words specified, misspelled words, quotation marks or
 # Vraies images à fournir (pas d'IA)
 
 - **`studio-portrait.png`** — Portrait du fondateur du studio (format 4:5). Vraie photo à fournir (pas d'IA) : un portrait de toi, de face ou de trois quarts, lumière naturelle, fond uni clair. Format vertical 4:5, au moins 1200 px de large.
-- **`mm-catalogue.png`** — Le catalogue de MM Fragrances sur ordinateur (format 16:10). Capture d'écran réelle : la page catalogue / collection de mm-fragrances.fr, sur ordinateur (fenêtre de 1440 × 900), en mode sombre, sans barre d'adresse. *(déjà fournie)*
-- **`mm-quiz.png`** — Le quiz qui aide à trouver son parfum (format 16:10). Capture d'écran réelle : le quiz trouver son parfum de mm-fragrances.fr, sur ordinateur, une question affichée avec ses réponses. *(déjà fournie)*
-- **`mm-flacon.png`** — Un flacon en 3D sur la fiche produit (format 16:10). Capture d'écran réelle : une fiche produit de mm-fragrances.fr sur ordinateur, avec le flacon en 3D bien visible. *(déjà fournie)*
 - **`mm-conseiller.png`** — Le conseiller virtuel qui répond aux questions, sur téléphone (format 3:4). Capture d'écran réelle : le conseiller virtuel de mm-fragrances.fr ouvert sur téléphone (390 × 844), avec une question et sa réponse.

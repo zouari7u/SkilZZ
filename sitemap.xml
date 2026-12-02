@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.zkilz.fr/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://www.zkilz.fr/assets/img/pages/col-site.webp</image:loc></image:image>
@@ -86,9 +86,6 @@
     <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <image:image><image:loc>https://www.zkilz.fr/assets/img/pages/mm-catalogue.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.zkilz.fr/assets/img/pages/mm-flacon.webp</image:loc></image:image>
-    <image:image><image:loc>https://www.zkilz.fr/assets/img/pages/mm-quiz.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.zkilz.fr/methode.html</loc>
