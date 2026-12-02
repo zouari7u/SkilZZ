@@ -1,6 +1,6 @@
 # Prompts des images du site
 
-Ce fichier est réécrit par `tools/build_pages.py` à partir de `tools/images_prompts.py` (modifier les prompts là-bas). Il contient toutes les images générées du site (33), regroupées par style.
+Ce fichier est réécrit par `tools/build_pages.py` à partir de `tools/images_prompts.py` (modifier les prompts là-bas). Il contient toutes les images générées du site (34), regroupées par style.
 
 ## Quel modèle utiliser
 
@@ -37,7 +37,7 @@ pages : elle remplace aussitôt l'ancienne.
 
 ---
 
-# Style B — rendu produit 3D (17 images)
+# Style B — rendu produit 3D (18 images)
 
 ## 1. Un site vitrine affiché sur un ordinateur portable → `col-site.png`
 
@@ -311,11 +311,27 @@ Format: 3:4 aspect ratio, high resolution (2K or more), the whole subject inside
 Avoid: text other than the words specified, misspelled words, quotation marks or guillemets around words, real brand logos, watermark, people's faces, extra fingers, warped or melted device shapes, cluttered composition, neon glow, lens flare, colours outside the palette.
 ```
 
+## 18. Les trois étapes d'un projet : croquis, maquette mobile et site en ligne → `methode-hero.png`
+
+*Style B — rendu produit 3D · format Gemini **16:9** · pages : methode · déjà en ligne, à refaire en mieux*
+
+```text
+Art direction for ZkilZ, a small premium digital studio (websites, mobile apps, SaaS). Colour palette, strictly: deep navy #0B1B3F, royal blue #1F6BFF, azure #1E9BFF, light azure #8FDBFF, ice blue #E1EBFF and white, with soft neutral greys. No orange, red, yellow, green or purple anywhere. Mood: calm, precise, optimistic, high-end; one clear focal point, generous negative space, nothing cluttered. Light: soft diffused key light from the upper left, gentle contact shadows, no harsh contrast.
+
+Style: premium 3D product render in the spirit of a keynote presentation. Generic modern devices (no real brand, no logo, no camera bump details), thin dark bezels, satin aluminium and glass rendered with realistic materials. The devices stand on a minimal set: an ice-blue seamless backdrop (#E1EBFF) with one or two rounded matte pedestals or soft geometric blocks in ice blue and white. 50 mm lens, eye level or slight three-quarter view, very shallow depth of field on the background only, soft ambient occlusion, subtle floor reflection. The on-screen interfaces are invented but look like a real, finished product: clean grid, rounded cards, generous spacing, navy titles, royal-blue buttons, crisp icons. On-screen text: only the few short French words given in the scene, written plainly (never inside quotation marks or guillemets), large and perfectly spelled; every other line of text is a soft grey placeholder line, never fake gibberish words.
+
+Scene: Three stages of a digital project arranged left to right on rounded ice-blue pedestals connected by a dotted royal-blue arc: (01) architectural wireframe card, (02) smartphone and floating UI prototype cards, (03) finished laptop website with launch check badge.
+
+Format: 16:9 aspect ratio, high resolution (2K or more), the whole subject inside the frame with a comfortable margin.
+
+Avoid: text other than the words specified, misspelled words, quotation marks or guillemets around words, real brand logos, watermark, people's faces, extra fingers, warped or melted device shapes, cluttered composition, neon glow, lens flare, colours outside the palette.
+```
+
 ---
 
 # Style A — illustration éditoriale (7 images)
 
-## 18. Une planche d'identité visuelle : logo, couleurs, typographie → `col-marque.png`
+## 19. Une planche d'identité visuelle : logo, couleurs, typographie → `col-marque.png`
 
 *Style A — illustration éditoriale · format Gemini **4:3** · pages : services · déjà en ligne, à refaire en mieux*
 
@@ -331,7 +347,7 @@ Format: 4:3 aspect ratio, high resolution (2K or more), the whole subject inside
 Avoid: text other than the words specified, misspelled words, quotation marks or guillemets around words, real brand logos, watermark, people's faces, extra fingers, warped or melted device shapes, cluttered composition, neon glow, lens flare, colours outside the palette.
 ```
 
-## 19. L'état des lieux : les tâches d'une journée de travail posées sur la table → `conseil-etat-des-lieux.png`
+## 20. L'état des lieux : les tâches d'une journée de travail posées sur la table → `conseil-etat-des-lieux.png`
 
 *Style A — illustration éditoriale · format Gemini **4:3** · pages : conseil · déjà en ligne, à refaire en mieux*
 
@@ -347,7 +363,7 @@ Format: 4:3 aspect ratio, high resolution (2K or more), the whole subject inside
 Avoid: text other than the words specified, misspelled words, quotation marks or guillemets around words, real brand logos, watermark, people's faces, extra fingers, warped or melted device shapes, cluttered composition, neon glow, lens flare, colours outside the palette.
 ```
 
-## 20. La prise en main : l'outil montré à l'équipe sur un grand écran → `conseil-equipe.png`
+## 21. La prise en main : l'outil montré à l'équipe sur un grand écran → `conseil-equipe.png`
 
 *Style A — illustration éditoriale · format Gemini **4:3** · pages : conseil · déjà en ligne, à refaire en mieux*
 
@@ -363,7 +379,7 @@ Format: 4:3 aspect ratio, high resolution (2K or more), the whole subject inside
 Avoid: text other than the words specified, misspelled words, quotation marks or guillemets around words, real brand logos, watermark, people's faces, extra fingers, warped or melted device shapes, cluttered composition, neon glow, lens flare, colours outside the palette.
 ```
 
-## 21. Le premier échange : un carnet, des notes et un appel en visio → `methode-ecouter.png`
+## 22. Le premier échange : un carnet, des notes et un appel en visio → `methode-ecouter.png`
 
 *Style A — illustration éditoriale · format Gemini **4:3** · pages : methode · déjà en ligne, à refaire en mieux*
 
@@ -379,7 +395,7 @@ Format: 4:3 aspect ratio, high resolution (2K or more), the whole subject inside
 Avoid: text other than the words specified, misspelled words, quotation marks or guillemets around words, real brand logos, watermark, people's faces, extra fingers, warped or melted device shapes, cluttered composition, neon glow, lens flare, colours outside the palette.
 ```
 
-## 22. Le prototype testé sur un téléphone, à côté des maquettes → `methode-concevoir.png`
+## 23. Le prototype testé sur un téléphone, à côté des maquettes → `methode-concevoir.png`
 
 *Style A — illustration éditoriale · format Gemini **4:3** · pages : methode · déjà en ligne, à refaire en mieux*
 
@@ -395,7 +411,7 @@ Format: 4:3 aspect ratio, high resolution (2K or more), the whole subject inside
 Avoid: text other than the words specified, misspelled words, quotation marks or guillemets around words, real brand logos, watermark, people's faces, extra fingers, warped or melted device shapes, cluttered composition, neon glow, lens flare, colours outside the palette.
 ```
 
-## 23. Après la mise en ligne : le suivi et les nouvelles fonctions → `methode-grandir.png`
+## 24. Après la mise en ligne : le suivi et les nouvelles fonctions → `methode-grandir.png`
 
 *Style A — illustration éditoriale · format Gemini **4:3** · pages : methode · déjà en ligne, à refaire en mieux*
 
@@ -411,7 +427,7 @@ Format: 4:3 aspect ratio, high resolution (2K or more), the whole subject inside
 Avoid: text other than the words specified, misspelled words, quotation marks or guillemets around words, real brand logos, watermark, people's faces, extra fingers, warped or melted device shapes, cluttered composition, neon glow, lens flare, colours outside the palette.
 ```
 
-## 24. Le bureau du studio : ordinateur, croquis et téléphone de test → `studio-bureau.png`
+## 25. Le bureau du studio : ordinateur, croquis et téléphone de test → `studio-bureau.png`
 
 *Style A — illustration éditoriale · format Gemini **4:3** · pages : index, studio · déjà en ligne, à refaire en mieux*
 
@@ -431,7 +447,7 @@ Avoid: text other than the words specified, misspelled words, quotation marks or
 
 # Style C — le martin-pêcheur (5 images)
 
-## 25. Le martin-pêcheur posé sur l'écran d'un ordinateur portable qui affiche un site → `svc-site.png`
+## 26. Le martin-pêcheur posé sur l'écran d'un ordinateur portable qui affiche un site → `svc-site.png`
 
 *Style C — le martin-pêcheur · format Gemini **16:9** · pages : 404, application-mobile, conseil, realisations, reseaux-sociaux, saas, services, site-web · déjà en ligne, à refaire en mieux*
 
@@ -449,7 +465,7 @@ Format: 16:9 aspect ratio, high resolution (2K or more), the whole subject insid
 Avoid: text other than the words specified, misspelled words, quotation marks or guillemets around words, real brand logos, watermark, people's faces, extra fingers, warped or melted device shapes, cluttered composition, neon glow, lens flare, colours outside the palette.
 ```
 
-## 26. Le martin-pêcheur à côté d'un téléphone qui affiche une application → `svc-app.png`
+## 27. Le martin-pêcheur à côté d'un téléphone qui affiche une application → `svc-app.png`
 
 *Style C — le martin-pêcheur · format Gemini **16:9** · pages : 404, application-mobile, conseil, realisations, reseaux-sociaux, saas, services, site-web · déjà en ligne, à refaire en mieux*
 
@@ -467,7 +483,7 @@ Format: 16:9 aspect ratio, high resolution (2K or more), the whole subject insid
 Avoid: text other than the words specified, misspelled words, quotation marks or guillemets around words, real brand logos, watermark, people's faces, extra fingers, warped or melted device shapes, cluttered composition, neon glow, lens flare, colours outside the palette.
 ```
 
-## 27. Le martin-pêcheur devant un tableau de bord avec des graphiques → `svc-saas.png`
+## 28. Le martin-pêcheur devant un tableau de bord avec des graphiques → `svc-saas.png`
 
 *Style C — le martin-pêcheur · format Gemini **16:9** · pages : 404, application-mobile, conseil, realisations, reseaux-sociaux, saas, services, site-web · déjà en ligne, à refaire en mieux*
 
@@ -485,7 +501,7 @@ Format: 16:9 aspect ratio, high resolution (2K or more), the whole subject insid
 Avoid: text other than the words specified, misspelled words, quotation marks or guillemets around words, real brand logos, watermark, people's faces, extra fingers, warped or melted device shapes, cluttered composition, neon glow, lens flare, colours outside the palette.
 ```
 
-## 28. Le martin-pêcheur penché sur un plan de travail, entre l'ancien tableur et le nouvel outil → `svc-conseil.png`
+## 29. Le martin-pêcheur penché sur un plan de travail, entre l'ancien tableur et le nouvel outil → `svc-conseil.png`
 
 *Style C — le martin-pêcheur · format Gemini **16:9** · pages : 404, application-mobile, conseil, realisations, reseaux-sociaux, saas, services, site-web · déjà en ligne, à refaire en mieux*
 
@@ -503,7 +519,7 @@ Format: 16:9 aspect ratio, high resolution (2K or more), the whole subject insid
 Avoid: text other than the words specified, misspelled words, quotation marks or guillemets around words, real brand logos, watermark, people's faces, extra fingers, warped or melted device shapes, cluttered composition, neon glow, lens flare, colours outside the palette.
 ```
 
-## 29. Le martin-pêcheur posé sur un roseau, au-dessus d'un lac calme au lever du jour → `studio-lac.png`
+## 30. Le martin-pêcheur posé sur un roseau, au-dessus d'un lac calme au lever du jour → `studio-lac.png`
 
 *Style C — le martin-pêcheur · format Gemini **21:9** · pages : studio · déjà en ligne, à refaire en mieux*
 
@@ -525,7 +541,7 @@ Avoid: text other than the words specified, misspelled words, quotation marks or
 
 # Style D — Studio Moumous, noir et blanc (4 images)
 
-## 30. Trois téléphones qui affichent des contenus de réseaux sociaux, en noir et blanc → `moumous-hero.png`
+## 31. Trois téléphones qui affichent des contenus de réseaux sociaux, en noir et blanc → `moumous-hero.png`
 
 *Style D — Studio Moumous, noir et blanc · format Gemini **16:9** · pages : reseaux-sociaux, services, site-web, studio · déjà en ligne, à refaire en mieux*
 
@@ -539,7 +555,7 @@ Format: 16:9 aspect ratio, high resolution (2K or more), the whole subject insid
 Avoid: text other than the words specified, misspelled words, quotation marks or guillemets around words, real brand logos, watermark, people's faces, extra fingers, warped or melted device shapes, cluttered composition, neon glow, lens flare, any colour.
 ```
 
-## 31. Le storyboard d'un reel, en noir et blanc → `moumous-reseaux.png`
+## 32. Le storyboard d'un reel, en noir et blanc → `moumous-reseaux.png`
 
 *Style D — Studio Moumous, noir et blanc · format Gemini **16:9** · pages : reseaux-sociaux · manque encore*
 
@@ -555,7 +571,7 @@ Format: 16:9 aspect ratio, high resolution (2K or more), the whole subject insid
 Avoid: text other than the words specified, misspelled words, quotation marks or guillemets around words, real brand logos, watermark, people's faces, extra fingers, warped or melted device shapes, cluttered composition, neon glow, lens flare, any colour.
 ```
 
-## 32. Une planche d'identité visuelle : logo, typographies et papeterie, en noir et blanc → `moumous-identite.png`
+## 33. Une planche d'identité visuelle : logo, typographies et papeterie, en noir et blanc → `moumous-identite.png`
 
 *Style D — Studio Moumous, noir et blanc · format Gemini **4:3** · pages : reseaux-sociaux · déjà en ligne, à refaire en mieux*
 
@@ -569,7 +585,7 @@ Format: 4:3 aspect ratio, high resolution (2K or more), the whole subject inside
 Avoid: text other than the words specified, misspelled words, quotation marks or guillemets around words, real brand logos, watermark, people's faces, extra fingers, warped or melted device shapes, cluttered composition, neon glow, lens flare, any colour.
 ```
 
-## 33. Une page de résultats de recherche avec une courbe de visites qui monte, en noir et blanc → `moumous-referencement.png`
+## 34. Une page de résultats de recherche avec une courbe de visites qui monte, en noir et blanc → `moumous-referencement.png`
 
 *Style D — Studio Moumous, noir et blanc · format Gemini **3:4** · pages : reseaux-sociaux · manque encore*
 

@@ -286,6 +286,10 @@ IMAGES = {
         "same brand. Same colours, same shapes: one coherent identity."),
 
     # --- Méthode -----------------------------------------------------------
+    'methode-hero': ('16/9', "Les trois étapes d'un projet : croquis, maquette mobile et site en ligne", 'device',
+        "Three stages of a digital project arranged left to right on rounded ice-blue pedestals connected by a "
+        "dotted royal-blue arc: (01) architectural wireframe card, (02) smartphone and floating UI prototype cards, "
+        "(03) finished laptop website with launch check badge."),
     'methode-ecouter': ('4/3', "Le premier échange : un carnet, des notes et un appel en visio", 'scene',
         "A flat-lay of a first project meeting seen from above: an open notebook with simple sketches of boxes and "
         "arrows, a laptop showing a video call with two plain circular avatars, a white cup of coffee, a pen and "
