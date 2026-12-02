@@ -308,8 +308,8 @@ FOOT = '''
   <button type="button" class="to-top" id="toTop" aria-label="Revenir en haut de la page" title="Haut de page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
   <!-- ASSISTANT IA — en bas à droite (assets/js/agent.js).
-       Réponses : renseignez data-endpoint sur #agentPanel (ex. /api/chat) ;
-       sans adresse, un moteur local répond à partir du contenu du site. -->
+       Réponses : un modèle de langage via data-endpoint (/api/chat, voir
+       api/_agent.mjs) ; s'il ne répond pas, des réponses de secours. -->
   <div class="agent-tip" id="agentTip" hidden>
     <span id="agentTipText"></span>
     <button type="button" class="agent-tip-x" aria-label="Ne plus afficher ces messages"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -321,12 +321,12 @@ FOOT = '''
     <svg class="agent-fab-x" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
 
-  <section class="agent-panel" id="agentPanel" role="dialog" aria-modal="false" aria-labelledby="agentTitle" aria-hidden="true" hidden data-lenis-prevent data-endpoint="">
+  <section class="agent-panel" id="agentPanel" role="dialog" aria-modal="false" aria-labelledby="agentTitle" aria-hidden="true" hidden data-lenis-prevent data-endpoint="/api/chat">
     <header class="agent-head">
       <span class="agent-av" aria-hidden="true"><img id="agentAv" src="assets/img/mascotte/agent-avatar.webp" alt="" width="1100" height="1100" decoding="async"></span>
       <div class="agent-id">
         <p class="agent-title" id="agentTitle">Le martin-pêcheur</p>
-        <p class="agent-status"><i aria-hidden="true"></i><span id="agentStatus" aria-live="polite">Assistant de ZkilZ · en ligne</span></p>
+        <p class="agent-status"><i aria-hidden="true"></i><span id="agentStatus" aria-live="polite">Assistant IA de ZkilZ</span></p>
       </div>
       <button type="button" class="agent-icon" id="agentReset" aria-label="Nouvelle conversation" title="Nouvelle conversation"><svg viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.8v3.6h3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button type="button" class="agent-icon" id="agentClose" aria-label="Fermer l'assistant"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
@@ -338,7 +338,7 @@ FOOT = '''
       <input id="agentInput" type="text" maxlength="500" placeholder="Posez votre question…" enterkeyhint="send">
       <button type="submit" id="agentSend" class="agent-send" aria-label="Envoyer" disabled><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </form>
-    <p class="agent-foot">Assistant virtuel&nbsp;: il répond à partir du contenu du site. Pour un devis, <a href="contact.html">écrivez au studio</a>.</p>
+    <p class="agent-foot">Réponses écrites par une IA, qui peut se tromper. Pour un devis, <a href="contact.html">écrivez au studio</a>.</p>
   </section>
 
   <script src="assets/vendor/gsap.min.js"></script>

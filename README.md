@@ -10,7 +10,20 @@ dessiné en SVG et animé avec GSAP (skill `.claude/animate-2d`).
 npm start
 ```
 
-Puis ouvrir **http://localhost:4000**. Le site est statique (HTML, CSS, JS), sans étape de build.
+Puis ouvrir **http://localhost:4000**. Le site est statique (HTML, CSS, JS), sans étape de build ;
+`server.mjs` sert les pages et l'assistant IA.
+
+### L'assistant IA
+
+Un vrai modèle de langage, branché comme le conseiller de MM Parfums (Groq) :
+
+1. copier `.env.example` en `.env` ;
+2. y coller la clé : `GROQ_API_KEY=...` (ou `XAI_API_KEY=...` pour Grok) ;
+3. relancer `npm start`.
+
+La clé reste sur le serveur (`api/_agent.mjs`), jamais dans le navigateur. En ligne (Vercel), mettre la même
+variable dans les réglages du projet : `api/chat.mjs` prend le relais. Sans clé, l'assistant garde des
+réponses de secours écrites à la main.
 
 ## Les pages
 
