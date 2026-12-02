@@ -413,6 +413,9 @@ section { padding: var(--section) var(--gutter); }
 /* 10. RÉALISATION ---------------------------------------------------------- */
 .work { padding: 0; }
 .work-pin { position: relative; height: 100svh; overflow: hidden; display: grid; place-items: center; padding: 96px var(--gutter) 48px; }
+/* ordinateur : la bulle reste à l'écran pendant 140 % de hauteur d'écran de défilement */
+.work--sticky { height: 240svh; }
+.work--sticky .work-pin { position: sticky; top: 0; }
 .work-bubble { position: absolute; left: 50%; top: 50%; width: 170vmax; height: 170vmax; margin: -85vmax 0 0 -85vmax; border-radius: 50%; background: #0B1B3F; transform: scale(.06); will-change: transform; }
 :root[data-theme="dark"] .work-bubble { background: #13265C; }
 .work-rider { position: absolute; left: 50%; top: 50%; width: 120px; margin: -64px 0 0 -60px; z-index: 2; pointer-events: none; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .3)); }

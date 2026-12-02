@@ -130,11 +130,22 @@ def figure(name, extra=''):
     cls = ('shot ' + ('shot--real ' if fam in ('capture', 'photo') else '') + extra).strip()
     src = name if (has_image(name) or name not in FALLBACK) else FALLBACK[name]
     vid = VIDEOS.get(name)
+    eager = 'eager' in extra.split()
+    if eager:
+        cls = ' '.join(c for c in cls.split() if c != 'eager')
     if vid and os.path.exists(os.path.join(ROOT, 'assets/video', vid)):
-        poster = ' poster="%s/%s.webp"' % (IMG_DIR, src) if has_image(src) else ''
-        return ('<figure class="%s" style="--r:%s"><video src="assets/video/%s"%s autoplay muted loop playsinline '
-                'preload="metadata" width="1080" height="608" aria-label="%s"></video></figure>') % (
-            cls, r, vid, poster, html.escape(alt, quote=True))
+        # vidéo différée (assets/js/pages.js) : rien n'est téléchargé avant
+        # qu'elle arrive à l'écran ; l'affiche tout de suite pour l'en-tête
+        poster = ''
+        if has_image(src):
+            poster = (' poster="%s/%s.webp"' if eager else ' data-poster="%s/%s.webp"') % (IMG_DIR, src)
+        base = vid.rsplit('.', 1)[0]
+        webm = ''
+        if os.path.exists(os.path.join(ROOT, 'assets/video', base + '.webm')):
+            webm = '<source data-src="assets/video/%s.webm" type="video/webm; codecs=vp9">' % base
+        return ('<figure class="%s" style="--r:%s"><video data-lazy muted loop playsinline preload="none"%s '
+                'width="1080" height="608" aria-label="%s">%s<source data-src="assets/video/%s" type="video/mp4">'
+                '</video></figure>') % (cls, r, poster, html.escape(alt, quote=True), webm, vid)
     # version 800 px : le navigateur la prend quand l'image s'affiche petite
     small = ''
     if has_image(src + '-800'):
@@ -426,6 +437,8 @@ def expand(text):
     text = re.sub(r'\{\{camera(?:\|([\w -]+))?\}\}', lambda m: CAMERA % ((' ' + m.group(1)) if m.group(1) else ''), text)
     text = text.replace('{{partner}}', PARTNER % figure('moumous-hero'))
     text = re.sub(r'\{\{services-grid(?:\|([\w-]+))?\}\}', lambda m: services_grid(m.group(1)), text)
+    # image d'en-tête de page : affiche chargée tout de suite
+    text = re.sub(r'(class="page-hero-media[^"]*"[^>]*>)\{\{img:([\w-]+)\}\}', r'\1{{img:\2|eager}}', text)
     text = re.sub(r'\{\{img:([\w-]+)(?:\|([^}]*))?\}\}', lambda m: figure(m.group(1), m.group(2) or ''), text)
     return text
 

@@ -26,6 +26,7 @@
   // visible, s'arrête dès qu'elle sort de l'écran ou que l'onglet est caché.
   // « Réduire les animations » ou économiseur de données : l'affiche seule.
   var vids = [].slice.call(document.querySelectorAll('video[data-lazy]'));
+  var watchVideo = function () {};   // pour les copies de la mosaïque, plus bas
   if (vids.length) {
     var saveData = !!(navigator.connection && navigator.connection.saveData);
     var still = reduce || saveData;
@@ -47,7 +48,7 @@
       var p = v.play();
       if (p && p.catch) p.catch(function () {});
     };
-    if (!('IntersectionObserver' in window)) vids.forEach(play);
+    if (!('IntersectionObserver' in window)) { vids.forEach(play); watchVideo = play; }
     else {
       var near = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { arm(e.target); near.unobserve(e.target); } });
@@ -55,7 +56,8 @@
       var seen = new IntersectionObserver(function (es) {
         es.forEach(function (e) { e.target._vis = e.isIntersecting; if (e.isIntersecting) play(e.target); else e.target.pause(); });
       }, { threshold: .2 });
-      vids.forEach(function (v) { near.observe(v); seen.observe(v); });
+      watchVideo = function (v) { if (vids.indexOf(v) < 0) vids.push(v); near.observe(v); seen.observe(v); };
+      vids.slice().forEach(watchVideo);
       document.addEventListener('visibilitychange', function () {
         vids.forEach(function (v) { if (document.hidden) v.pause(); else if (v._vis) play(v); });
       });
@@ -87,6 +89,7 @@
         var c = first.cloneNode(true);
         c.setAttribute('aria-hidden', 'true');
         r.el.appendChild(c);
+        c.querySelectorAll('video[data-lazy]').forEach(watchVideo);
       }
     });
   }

@@ -446,10 +446,14 @@
         }, 450);
       }
     }
+    if (desktop) pin.parentNode.classList.add('work--sticky');
     var tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: desktop
-        ? { trigger: pin, start: 'top top', end: '+=140%', pin: true, scrub: 1, anticipatePin: 1 }
+        // bloc maintenu à l'écran par position: sticky (CSS .work--sticky) et non
+        // par l'épinglage de ScrollTrigger : celui-ci passait le bloc en position
+        // fixe d'un coup, ce que Chrome compte comme un décalage de mise en page
+        ? { trigger: pin.parentNode, start: 'top top', end: 'bottom bottom', scrub: 1 }
         : { trigger: pin, start: 'top 85%', end: 'top 5%', scrub: 1 }
     });
     tl.fromTo('#workBubble', { scale: .06 }, { scale: 1, duration: 1, ease: 'power2.in' }, 0)
