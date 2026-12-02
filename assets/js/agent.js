@@ -55,13 +55,13 @@
       reply: "On commence par votre activité, pas par la technique : ce que vous vendez, à qui, et ce qui coince aujourd'hui. Un site fait connaître et vend ; une application sert vos clients au quotidien ; un outil sur mesure ou un SaaS simplifie le travail de votre équipe. Le premier échange est gratuit : on vous dit franchement ce qu'il vous faut, même si c'est un outil qui existe déjà.",
       links: [{ label: 'Les services', href: 'services.html' }], chips: [LEAD, 'Combien coûte un site ?', 'Comment se passe un projet ?'] },
     { re: /(abonnement|compte|inscription|connexion|role|acces|multi.?utilisateur|equipe interne)/,
-      reply: "Un SaaS ou un outil métier gère les comptes, les rôles et les accès de chacun, et si besoin les abonnements et le paiement en ligne. On conçoit ensemble qui voit quoi, puis vous testez le parcours avant le développement.",
-      links: [{ label: 'SaaS et outils métier', href: 'saas.html' }], chips: ['Comment tester avant ?', LEAD] },
+      reply: "Un logiciel sur mesure gère les comptes et les accès de chacun, et si besoin les abonnements et le paiement en ligne. On conçoit ensemble qui voit quoi, puis vous testez le parcours avant le développement.",
+      links: [{ label: 'Logiciels sur mesure', href: 'saas.html' }], chips: ['Comment tester avant ?', LEAD] },
     { re: /(store|app store|google play|publier|publication)/,
       reply: "On s'occupe de la publication sur l'App Store et Google Play, sur vos comptes à vous : l'application vous appartient.",
       links: [{ label: 'Les applications', href: 'application-mobile.html' }], chips: ['Comment tester avant ?', LEAD] },
     { re: /(tester avant|prototype|maquette|essayer|voir avant)/,
-      reply: "Avant la première ligne de code, vous recevez des maquettes, puis un prototype animé que vous essayez sur votre propre téléphone. Le développement démarre quand il vous convient.",
+      reply: "Avant de construire quoi que ce soit, on vous montre le dessin des écrans, puis une version d'essai que vous testez sur votre propre téléphone. On commence à construire quand elle vous convient.",
       links: [{ label: 'La méthode', href: 'methode.html' }], chips: ['Combien coûte une application ?', LEAD] },
     { re: /(moumous|audiovisuel|tournage|montage|clip|film)/,
       reply: "Studio Moumous est le partenaire de ZkilZ pour le marketing, l'audiovisuel (vidéos, reels, motion design), la création de contenu et la promotion. Vous passez par nous : un seul interlocuteur, un seul planning.",
@@ -76,8 +76,8 @@
       reply: "Le planning est fixé ensemble au démarrage, avec une date pour chaque validation. Vous savez toujours où en est le projet, sans avoir à relancer.",
       chips: ['Comment se passe un projet ?', LEAD] },
     { re: /(appli|application|mobile|ios|android|iphone|store|saas|logiciel|plateforme|tableau de bord|dashboard)/,
-      reply: "Applications et SaaS : vous testez d'abord un prototype sur votre propre téléphone, et le développement commence une fois qu'il vous convient. Livré : le prototype cliquable, l'application publiée sur l'App Store et Google Play, et un tableau de bord pour suivre l'usage.",
-      links: [{ label: 'Les applications', href: 'application-mobile.html' }, { label: 'Les SaaS', href: 'saas.html' }], chips: ['Combien coûte une application ?', LEAD] },
+      reply: "Applications et logiciels : vous testez d'abord une version d'essai sur votre propre téléphone, et on construit une fois qu'elle vous convient. Vous recevez : la version d'essai, l'application publiée sur l'App Store et Google Play, et un tableau de bord pour suivre l'usage.",
+      links: [{ label: 'Les applications', href: 'application-mobile.html' }, { label: 'Les logiciels', href: 'saas.html' }], chips: ['Combien coûte une application ?', LEAD] },
     { re: /(reseau|social|sociaux|instagram|tiktok|linkedin|reel|video|contenu|motion|post)/,
       reply: "Pour vous faire connaître, ZkilZ travaille avec Studio Moumous : marketing, audiovisuel (vidéos, reels, motion design), création de contenu et promotion. Vous passez quand même par nous : ZkilZ coordonne, vous gardez un seul interlocuteur.",
       links: [{ label: 'Studio Moumous', href: 'reseaux-sociaux.html' }], chips: ['Faut-il déjà un logo ?', LEAD] },
@@ -91,7 +91,7 @@
       reply: "Le référencement est le métier de notre partenaire Studio Moumous. De notre côté, ZkilZ livre des pages rapides et bien construites, qui s'ouvrent vite même en 4G.",
       chips: ['Que comprend un site ?', LEAD] },
     { re: /(modifier|back.?office|admin|changer (un|les) prix|mettre a jour|autonome|moi.meme)/,
-      reply: "Vous gardez la main : changer un prix, une photo ou un texte se fait depuis votre back-office, sans appeler personne. La prise en main est incluse.",
+      reply: "Vous gardez la main : changer un prix, une photo ou un texte se fait depuis votre espace de gestion, sans appeler personne. La prise en main est incluse.",
       chips: ['Et après la mise en ligne ?', LEAD] },
     { re: /(apres|maintenance|suivi|evolution|mise a jour|support|panne|hebergement)/,
       reply: "Après la mise en ligne, le studio peut assurer la maintenance et les évolutions. Vous êtes aussi formé pour modifier vous-même l'essentiel.",
@@ -100,10 +100,10 @@
       reply: "Le code, le design et les comptes vous appartiennent. Pas de template non plus : chaque projet est dessiné sur-mesure.",
       chips: ['Comment se passe un projet ?', LEAD] },
     { re: /(site|vitrine|e.?commerce|boutique|shop|vendre en ligne|landing|page web|wordpress|shopify)/,
-      reply: "Sites vitrines et e-commerce : de la page unique qui présente votre activité à la boutique complète avec paiement. Livré : les maquettes validées avec vous, le site en ligne sur votre nom de domaine et la prise en main du back-office.",
+      reply: "Sites internet : de la page unique qui présente votre activité à la boutique complète avec paiement. Vous recevez : le dessin du site validé avec vous, le site en ligne sur votre nom de domaine et la prise en main du back-office.",
       links: [{ label: 'Voir le service', href: 'site-web.html' }, { label: 'Voir une réalisation', href: 'mm-fragrances.html' }], chips: ['Combien coûte un site ?', LEAD] },
     { re: /(etape|methode|deroule|se passe|process|comment (ca|vous) (marche|travaill)|fonctionne)/,
-      reply: "Trois étapes. Écouter : un premier échange, puis un devis détaillé. Concevoir : maquettes et prototype animé, que vous testez sur votre téléphone. Faire grandir : mise en ligne, suivi et nouvelles fonctions.",
+      reply: "Trois étapes. Écouter : un premier échange, puis un devis détaillé. Dessiner : le dessin du site, puis une version d'essai à tester sur votre téléphone. Mettre en ligne : mise en ligne, suivi et nouvelles fonctions.",
       links: [{ label: 'Voir la méthode', href: 'methode.html' }], chips: ['Combien coûte un site ?', LEAD] },
     { re: /(exemple|realisation|portfolio|projet deja|reference|client|\bmm\b|parfum)/,
       reply: "Une réalisation du studio : MM Fragrances, une parfumerie de niche en ligne, avec catalogue animé, flacons en 3D, quiz pour trouver son parfum et conseiller virtuel.",
@@ -147,10 +147,10 @@
       ['steps', 'Comment ça se passe', 'Les trois étapes', 'Comment se passe un projet ?'], ['play', 'Réseaux et vidéo', 'Avec Studio Moumous', 'Que fait Studio Moumous ?']],
     'site-web': [['star', 'Que comprend un site ?', 'Ce qui est livré', 'Que comprend un site ?'], ['edit', 'Le modifier moi-même', 'Textes, prix, photos', 'Pourrai-je modifier mon site ?'],
       ['euro', 'Estimer mon site', 'Ce qui fait varier le prix', 'Combien coûte un site ?'], ['path', 'Être trouvé sur Google', 'Le référencement', 'Et le référencement ?']],
-    'application-mobile': [['phone', 'Tester avant', 'Le prototype sur votre téléphone', 'Comment tester avant ?'], ['star', 'iPhone et Android', 'Publication sur les stores', 'Publier sur les stores ?'],
+    'application-mobile': [['phone', 'Tester avant', 'La version d’essai sur votre téléphone', 'Comment tester avant ?'], ['star', 'iPhone et Android', 'App Store et Google Play', 'Publier sur les stores ?'],
       ['euro', 'Estimer mon application', 'Ce qui fait varier le prix', 'Combien coûte une application ?'], ['steps', 'Et après ?', 'Suivi et évolutions', 'Et après la mise en ligne ?']],
-    saas: [['users', 'Comptes et rôles', 'Qui voit quoi', 'Comptes, rôles et abonnements ?'], ['phone', 'Tester avant', 'Le prototype', 'Comment tester avant ?'],
-      ['euro', 'Estimer mon outil', 'Ce qui fait varier le prix', 'Combien coûte un SaaS ?'], ['star', 'Le code m’appartient ?', 'Code, comptes, design', 'Le code m’appartient-il ?']],
+    saas: [['users', 'Comptes et rôles', 'Qui voit quoi', 'Comptes, rôles et abonnements ?'], ['phone', 'Tester avant', 'La version d’essai', 'Comment tester avant ?'],
+      ['euro', 'Estimer mon outil', 'Ce qui fait varier le prix', 'Combien coûte un logiciel ?'], ['star', 'Le code m’appartient ?', 'Code, comptes, design', 'Le code m’appartient-il ?']],
     conseil: [['tool', 'Mes outils suffisent ?', 'L\'état des lieux', 'Mes outils actuels suffisent-ils ?'], ['path', 'La transition', 'Passer au sur mesure', 'Comment se passe la transition ?'],
       ['euro', 'Combien ça coûte ?', 'Le premier échange est gratuit', 'Combien coûte un projet ?'], ['steps', 'Les étapes', 'De l\'audit à la bascule', 'Comment se passe un projet ?']],
     'reseaux-sociaux': [['play', 'Que fait Studio Moumous ?', 'Marketing, vidéo, contenu', 'Que fait Studio Moumous ?'], ['star', 'Faut-il un logo ?', 'L\'identité visuelle', 'Faut-il déjà un logo ?'],
@@ -299,7 +299,7 @@
   }
 
   // Préparer le message de contact : type de projet, puis une phrase
-  var TYPES = ['Site', 'Application', 'SaaS', 'Conseil', 'Réseaux, marketing, SEO'];
+  var TYPES = ['Site', 'Application', 'Logiciel', 'Conseil', 'Réseaux sociaux, publicité, Google'];
   function flowStep(text) {
     var f = state.flow;
     if (f.step === 'type') {

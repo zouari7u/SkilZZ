@@ -70,11 +70,11 @@ SERVICE_PAGES = {
     'reseaux-sociaux': ('Réseaux sociaux, marketing et référencement', 'Marketing digital et référencement'),
 }
 
-NAV = [('index', 'Accueil'), ('services', 'Services'), ('realisations', 'Réalisations'), ('methode', 'Méthode'), ('studio', 'Studio')]
+NAV = [('index', 'Accueil'), ('services', 'Services'), ('realisations', 'Réalisations'), ('methode', 'Comment ça marche'), ('studio', 'Qui sommes-nous')]
 
 SERVICES = [
-    ('site-web', 'Site web'), ('application-mobile', 'Application mobile'),
-    ('saas', 'SaaS et outils métier'), ('conseil', 'Conseil et transition'),
+    ('site-web', 'Site internet'), ('application-mobile', 'Application mobile'),
+    ('saas', 'Logiciel sur mesure'), ('conseil', 'Conseil'),
 ]
 
 # ---------------------------------------------------------------------------
@@ -238,7 +238,7 @@ HEAD = '''<!doctype html>
     </div>
 
     <div class="nav-end">
-      <a href="contact.html" class="nav-cta fill-btn" data-fill="#DCE8FF"{cta_current}><span>Parler de votre projet</span><svg class="nav-cta-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a href="contact.html" class="nav-cta fill-btn" data-fill="#DCE8FF"{cta_current}><span>Devis gratuit</span><svg class="nav-cta-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <label class="theme-switch" title="Thème clair ou sombre">
         <input type="checkbox" id="themeToggle" aria-label="Thème sombre">
         <span class="ts-btn" aria-hidden="true">
@@ -255,8 +255,8 @@ HEAD = '''<!doctype html>
 {menu}
     </nav>
     <div class="nav-menu-foot">
-      <a href="contact.html" class="btn btn--light nav-menu-cta"><span>Parler de votre projet</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <p>Sites · Applications · SaaS · Conseil</p>
+      <a href="contact.html" class="btn btn--light nav-menu-cta"><span>Demander un devis gratuit</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p>Sites · Applications · Logiciels · Conseil</p>
     </div>
   </div>
 '''
@@ -267,16 +267,16 @@ FOOT = '''
     <svg class="footer-deco" id="footerDeco" aria-hidden="true" preserveAspectRatio="none"></svg>
 
     <ul class="footer-pledges" aria-label="Nos engagements">
-      <li><span class="fp-ico"><svg><use href="#i-check"/></svg></span><span><b>Premier échange gratuit</b>Vous repartez avec des pistes concrètes.</span></li>
+      <li><span class="fp-ico"><svg><use href="#i-check"/></svg></span><span><b>Premier rendez-vous gratuit</b>Vous repartez avec des idées concrètes.</span></li>
       <li><span class="fp-ico"><svg><use href="#i-check"/></svg></span><span><b>Devis détaillé</b>Ligne par ligne, sans frais cachés.</span></li>
-      <li><span class="fp-ico"><svg><use href="#i-check"/></svg></span><span><b>Un seul interlocuteur</b>Du premier croquis à la mise en ligne.</span></li>
+      <li><span class="fp-ico"><svg><use href="#i-check"/></svg></span><span><b>Une seule personne à contacter</b>Du premier dessin à la mise en ligne.</span></li>
     </ul>
 
     <div class="footer-grid">
       <div class="footer-about">
         <a href="index.html" class="footer-brand" aria-label="ZkilZ, accueil"><img class="footer-logo" src="assets/img/favicon-kf.svg" width="56" height="56" alt="" loading="lazy" decoding="async"><span><b>Z</b>kil<b>Z</b></span></a>
-        <p class="footer-tag">Studio digital. Sites, applications et outils sur mesure, conçus et développés au même endroit.</p>
-        <a href="contact.html" class="btn btn--light fill-btn" data-fill="#8FB6FF"><span>Parler de votre projet</span><svg><use href="#i-arrow"/></svg></a>
+        <p class="footer-tag">On crée des sites internet, des applications et des logiciels sur mesure.</p>
+        <a href="contact.html" class="btn btn--light fill-btn" data-fill="#8FB6FF"><span>Demander un devis gratuit</span><svg><use href="#i-arrow"/></svg></a>
       </div>
       <nav class="footer-col" aria-label="Services">
         <p class="footer-h">Services</p>
@@ -284,13 +284,13 @@ FOOT = '''
       </nav>
       <nav class="footer-col" aria-label="Le studio">
         <p class="footer-h">Le studio</p>
-        <a href="realisations.html">Réalisations</a><a href="methode.html">Méthode</a><a href="studio.html">Studio</a><a href="contact.html">Contact</a>
+        <a href="realisations.html">Réalisations</a><a href="methode.html">Comment ça marche</a><a href="studio.html">Qui sommes-nous</a><a href="contact.html">Contact</a>
       </nav>
       <div class="footer-col footer-col--partner">
         <p class="footer-h">Partenaire</p>
         <a href="reseaux-sociaux.html" class="footer-partner">
           <img src="assets/img/moumous/moumous-logo.webp" width="48" height="48" alt="" loading="lazy" decoding="async">
-          <span class="fpa-copy"><b>Studio Moumous</b><span>Réseaux sociaux, marketing et référencement.</span><i>Découvrir<svg aria-hidden="true"><use href="#i-arrow"/></svg></i></span>
+          <span class="fpa-copy"><b>Studio Moumous</b><span>Réseaux sociaux, vidéo et Google.</span><i>Voir Studio Moumous<svg aria-hidden="true"><use href="#i-arrow"/></svg></i></span>
         </a>
       </div>
     </div>
@@ -298,7 +298,7 @@ FOOT = '''
     <p class="footer-word" id="footerWord" aria-label="ZkilZ"><b>Z</b><span>k</span><span>i</span><span data-perch="50" data-perch-ink>l</span><b>Z</b></p>
 
     <div class="footer-bottom">
-      <p class="footer-legal">© 2026 ZkilZ · Studio digital</p>
+      <p class="footer-legal">© 2026 ZkilZ · Création de sites internet</p>
       <nav class="footer-links footer-links--small" aria-label="Informations légales"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="sitemap.xml">Plan du site</a></nav>
     </div>
   </footer>
@@ -366,17 +366,17 @@ CTA = '''    <section class="cta-sec">
         <img class="cta-bird" src="assets/img/mascotte/kf-envol.webp" alt="" width="1126" height="1100" loading="lazy" decoding="async">
         <div class="cta-copy">
           <h2>Un projet en tête&nbsp;?</h2>
-          <p>Dites ce que vous vendez et ce qui coince aujourd'hui. Le premier échange est gratuit, et vous repartez avec des pistes concrètes.</p>
+          <p>Dites-nous ce que vous vendez et ce qui ne va pas aujourd'hui. Le premier rendez-vous est gratuit, et vous repartez avec des idées concrètes.</p>
         </div>
-        <a href="contact.html" class="btn btn--light fill-btn" data-fill="#8FB6FF"><span>Parler de votre projet</span><svg><use href="#i-arrow"/></svg></a>
+        <a href="contact.html" class="btn btn--light fill-btn" data-fill="#8FB6FF"><span>Demander un devis gratuit</span><svg><use href="#i-arrow"/></svg></a>
       </div>
     </section>'''
 
 SVC_CARDS = [
-    ('site-web', 'svc-site', '01', 'Site web', "Vitrine ou boutique, rapide sur téléphone, que vous modifiez vous-même."),
-    ('application-mobile', 'svc-app', '02', 'Application mobile', "iOS et Android, testée sur votre téléphone avant d'être développée."),
-    ('saas', 'svc-saas', '03', 'SaaS et outils métier', "Un logiciel en ligne pour vos clients ou vos équipes."),
-    ('conseil', 'svc-conseil', '04', 'Conseil et transition', "On cherche la bonne solution, puis on passe au sur mesure."),
+    ('site-web', 'svc-site', '01', 'Site internet', "Pour présenter votre activité ou vendre en ligne. Rapide sur téléphone, et facile à modifier vous-même."),
+    ('application-mobile', 'svc-app', '02', 'Application mobile', "Pour iPhone et Android. Vous l'essayez sur votre téléphone avant qu'on la construise."),
+    ('saas', 'svc-saas', '03', 'Logiciel sur mesure', "Un logiciel en ligne pour vos clients ou pour votre équipe."),
+    ('conseil', 'svc-conseil', '04', 'Conseil', "On cherche avec vous les bons outils, puis on vous aide à les mettre en place."),
 ]
 
 
@@ -385,9 +385,9 @@ PARTNER = '''    <section class="partner-sec">
         <span class="partner-media">%s</span>
         <span class="partner-copy">
           <span class="partner-brand"><img src="assets/img/moumous/moumous-logo.webp" width="56" height="56" alt="Studio Moumous" loading="lazy" decoding="async"><span class="partner-label">Partenaire</span></span>
-          <span class="partner-title">Réseaux sociaux, marketing et référencement&nbsp;: Studio Moumous.</span>
-          <span class="partner-text">ZkilZ développe vos outils, Studio Moumous les fait connaître. Un seul point de contact, et des équipes qui se parlent.</span>
-          <span class="partner-go">Découvrir le partenariat<svg><use href="#i-arrow"/></svg></span>
+          <span class="partner-title">Se faire connaître avec Studio Moumous.</span>
+          <span class="partner-text">On crée votre site, notre partenaire Studio Moumous le fait connaître&nbsp;: réseaux sociaux, vidéo, Google. Vous gardez un seul contact.</span>
+          <span class="partner-go">Voir ce que fait Studio Moumous<svg><use href="#i-arrow"/></svg></span>
         </span>
       </a>
     </section>'''

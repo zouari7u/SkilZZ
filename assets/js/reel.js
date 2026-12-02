@@ -41,7 +41,7 @@
   function qa(s) { return demo.querySelectorAll(s); }
   var scenes = qa('.ds'), chip = document.getElementById('demoChip'), head = document.getElementById('reelHead');
   var keys = Array.prototype.slice.call(qa('.reel-keys button')), cursor = q('.demo-cursor');
-  var NAMES = ['Apparition au défilement', 'Micro-interaction', 'Chargement du contenu', 'Transition de page'];
+  var NAMES = ['Apparition des blocs', 'Bouton qui répond', 'Chargement des chiffres', 'Passage à une autre page'];
   var D = 3.6, current = -1;
 
   function show(i) {
