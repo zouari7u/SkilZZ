@@ -17,7 +17,7 @@
   </url>
   <url>
     <loc>https://www.zkilz.fr/services.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://www.zkilz.fr/assets/img/pages/col-marque.webp</image:loc></image:image>
@@ -25,7 +25,7 @@
   </url>
   <url>
     <loc>https://www.zkilz.fr/site-web.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://www.zkilz.fr/assets/img/pages/svc-site.webp</image:loc></image:image>
@@ -36,7 +36,7 @@
   </url>
   <url>
     <loc>https://www.zkilz.fr/application-mobile.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://www.zkilz.fr/assets/img/pages/svc-app.webp</image:loc></image:image>
@@ -47,7 +47,7 @@
   </url>
   <url>
     <loc>https://www.zkilz.fr/saas.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://www.zkilz.fr/assets/img/pages/svc-saas.webp</image:loc></image:image>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://www.zkilz.fr/conseil.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://www.zkilz.fr/assets/img/pages/svc-conseil.webp</image:loc></image:image>
@@ -69,7 +69,7 @@
   </url>
   <url>
     <loc>https://www.zkilz.fr/reseaux-sociaux.html</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image><image:loc>https://www.zkilz.fr/assets/img/pages/moumous-hero.webp</image:loc></image:image>
@@ -89,16 +89,17 @@
   </url>
   <url>
     <loc>https://www.zkilz.fr/methode.html</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image><image:loc>https://www.zkilz.fr/assets/img/pages/methode-hero.webp</image:loc></image:image>
     <image:image><image:loc>https://www.zkilz.fr/assets/img/pages/methode-ecouter.webp</image:loc></image:image>
     <image:image><image:loc>https://www.zkilz.fr/assets/img/pages/methode-concevoir.webp</image:loc></image:image>
     <image:image><image:loc>https://www.zkilz.fr/assets/img/pages/methode-grandir.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.zkilz.fr/studio.html</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://www.zkilz.fr/assets/img/pages/studio-lac.webp</image:loc></image:image>
@@ -106,7 +107,7 @@
   </url>
   <url>
     <loc>https://www.zkilz.fr/contact.html</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

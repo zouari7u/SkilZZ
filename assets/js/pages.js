@@ -137,6 +137,79 @@
   if (hm) gsap.from(hm, { scale: .92, rotation: -2, opacity: 0, duration: 1.4, ease: 'expo.out', delay: .3 });
 
   // (ScrollTrigger se recalcule seul à la fin du chargement)
+  // --- Studio : médaillon « Il plonge juste » (vrai plongeon battu) -----------
+  // Même planche (kf-vol.webp) et même piqué en courbe que la transition MM
+  // Fragrances : sur-place, battements orientés dans l'axe du plongeon,
+  // ailes collées à l'entrée dans l'eau et rond dans l'eau. Ne tourne que
+  // lorsqu'il est visible à l'écran.
+  var sd = document.getElementById('studioDive');
+  if (sd && window.gsap) {
+    var sdBird = sd.querySelector('.vd-bird');
+    var sdSpr = sd.querySelector('.vd-spr');
+    var sdRip = sd.querySelector('.vd-ripple');
+    var sdF = { up: 2, mid: 3, down: 4, down2: 5, level: 6, rise: 7, upFeet: 8, upAlt: 10 };
+    var sdFlap = ['up', 'mid', 'down', 'down2', 'upAlt', 'rise'];
+    var sdHover = ['upFeet', 'mid', 'down', 'mid'];
+    var sdLast = -1;
+    function sdFrame(name) {
+      var i = sdF[name];
+      if (i === sdLast) return;
+      sdLast = i;
+      sdSpr.style.backgroundPosition = ((i % 4) / 3 * 100) + '% ' + (Math.floor(i / 4) / 3 * 100) + '%';
+    }
+    var p0 = { x: 10, y: 12 }, p1 = { x: 52, y: 2 }, p2 = { x: 58, y: 74 };
+    function sdPlace(u) {
+      var mt = 1 - u;
+      var x = mt * mt * p0.x + 2 * mt * u * p1.x + u * u * p2.x;
+      var y = mt * mt * p0.y + 2 * mt * u * p1.y + u * u * p2.y;
+      var tx = 2 * mt * (p1.x - p0.x) + 2 * u * (p2.x - p1.x);
+      var ty = 2 * mt * (p1.y - p0.y) + 2 * u * (p2.y - p1.y);
+      var ang = Math.atan2(ty, tx) * 180 / Math.PI;
+      var blend = Math.min(1, u / .18);
+      var th = -12 + (ang + 12) * (1 - (1 - blend) * (1 - blend));
+      var sc = u > .72 ? 1 - .45 * ((u - .72) / .28) : 1;
+      var op = u > .82 ? Math.max(0, 1 - (u - .82) / .16) : 1;
+      gsap.set(sdBird, { x: x, y: y, rotation: th, scale: sc, opacity: op });
+    }
+    if (reduce) {
+      sdFrame('down');
+      sdPlace(.45);
+    } else {
+      var st = { h: 0, p: 0 };
+      var sdTl = gsap.timeline({ repeat: -1, paused: true })
+        // 1. apparition douce en sur-place, il vise l'eau
+        .set(sdRip, { scale: .2, opacity: 0 })
+        .call(function () { sdFrame('upFeet'); gsap.set(sdBird, { x: p0.x, y: p0.y, rotation: -12, scale: .92, opacity: 0 }); })
+        .to(sdBird, { opacity: 1, scale: 1, duration: .35, ease: 'power2.out' })
+        .to(st, {
+          h: 1, duration: .85, ease: 'none',
+          onUpdate: function () {
+            var k = Math.floor(st.h * 12) % sdHover.length;
+            sdFrame(sdHover[k]);
+            gsap.set(sdBird, { y: p0.y + Math.sin(st.h * Math.PI * 4) * 2.5 });
+          }
+        }, '-=.15')
+        // 2. plongeon en courbe avec vrais battements d'ailes orientés
+        .fromTo(st, { p: 0 }, {
+          p: 1, duration: .85, ease: 'power1.in',
+          onUpdate: function () {
+            var p = st.p;
+            sdPlace(p);
+            if (p >= .84) sdFrame('level');
+            else sdFrame(sdFlap[Math.floor(p * 3.2 * sdFlap.length) % sdFlap.length]);
+          }
+        })
+        // 3. rond dans l'eau à l'impact
+        .fromTo(sdRip, { scale: .2, opacity: .9 }, { scale: 1.5, opacity: 0, duration: .75, ease: 'power2.out' }, '-=.16')
+        .to({}, { duration: .55 });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          if (es[0].isIntersecting) sdTl.play(); else sdTl.pause();
+        }, { threshold: .15 }).observe(sd);
+      } else { sdTl.play(); }
+    }
+  }
+
   // et chaque fois que la page change de hauteur (images, mosaïque, question
   // ouverte…) : sinon un déclencheur calculé sur l'ancienne hauteur peut ne
   // jamais être atteint, et l'élément reste à moitié animé

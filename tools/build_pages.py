@@ -109,6 +109,7 @@ VIDEOS = {
     'col-app': 'zkilz-app.mp4',
     'svc-saas': 'zkilz-saas.mp4',
     'col-saas': 'zkilz-saas.mp4',
+    'svc-conseil': 'zkilz-conseil.mp4',
     'moumous-hero': 'moumous-studio.mp4',
 }
 
