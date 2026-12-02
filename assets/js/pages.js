@@ -20,6 +20,48 @@
     img.addEventListener('load', function () { var f = img.closest('.shot'); if (f) f.classList.remove('is-missing'); });
   });
 
+  // --- Vidéos des réalisations -------------------------------------------------
+  // <video data-lazy> : rien n'est téléchargé tant que la vidéo est loin de
+  // l'écran (sources en data-src, affiche en data-poster). Elle ne joue que
+  // visible, s'arrête dès qu'elle sort de l'écran ou que l'onglet est caché.
+  // « Réduire les animations » ou économiseur de données : l'affiche seule.
+  var vids = [].slice.call(document.querySelectorAll('video[data-lazy]'));
+  if (vids.length) {
+    var saveData = !!(navigator.connection && navigator.connection.saveData);
+    var still = reduce || saveData;
+    // l'affiche, un peu avant que la vidéo arrive à l'écran
+    var arm = function (v) {
+      if (v._armed) return;
+      v._armed = true;
+      if (v.dataset.poster) v.poster = v.dataset.poster;
+    };
+    // le fichier vidéo, seulement au moment de jouer
+    var play = function (v) {
+      if (still || document.hidden) return;
+      arm(v);
+      if (!v._src) {
+        v._src = true;
+        v.querySelectorAll('source[data-src]').forEach(function (s) { s.src = s.dataset.src; });
+        v.load();
+      }
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    };
+    if (!('IntersectionObserver' in window)) vids.forEach(play);
+    else {
+      var near = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { arm(e.target); near.unobserve(e.target); } });
+      }, { rootMargin: '250px 0px' });
+      var seen = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { e.target._vis = e.isIntersecting; if (e.isIntersecting) play(e.target); else e.target.pause(); });
+      }, { threshold: .2 });
+      vids.forEach(function (v) { near.observe(v); seen.observe(v); });
+      document.addEventListener('visibilitychange', function () {
+        vids.forEach(function (v) { if (document.hidden) v.pause(); else if (v._vis) play(v); });
+      });
+    }
+  }
+
   // --- Mosaïque de l'accueil -------------------------------------------------
   // Chaque rangée glisse d'un seul bloc, piloté ici : sa position est
   // recalculée à chaque image, modulo la largeur d'une bande. Les bandes ne

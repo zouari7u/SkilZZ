@@ -89,6 +89,7 @@ body {
 }
 main { overflow-x: clip; }
 img, svg { display: block; max-width: 100%; height: auto; }
+video[data-lazy] { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 button, input, textarea { font: inherit; color: inherit; }
 ::selection { background: var(--accent); color: #fff; }
@@ -406,7 +407,7 @@ section { padding: var(--section) var(--gutter); }
 .browser-bar { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; background: #182243; }
 .browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, .22); }
 .browser-bar span { margin: 0 auto; padding: 2px 16px; border-radius: 6px; font-size: 11px; color: #A9B8DA; background: rgba(255, 255, 255, .07); transform: translateX(-21px); }
-.browser img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.browser img, .browser video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #0B0B0D; }
 
 /* iPhone : toutes les cotes dérivent de --w (écran 393 × 852). */
 .iphone {
@@ -424,7 +425,7 @@ section { padding: var(--section) var(--gutter); }
 .iphone::before { left: calc(var(--w) * -.024); top: 23%; height: 5%; box-shadow: 0 calc(var(--w) * .2) 0 #5A5E68, 0 calc(var(--w) * .37) 0 #5A5E68; }
 .iphone::after { right: calc(var(--w) * -.024); top: 32%; height: 12%; }
 .iphone-screen { position: relative; aspect-ratio: 393 / 852; overflow: hidden; border-radius: calc(var(--w) * .138); background: var(--top, #000); }
-.iphone-screen img { position: absolute; left: 0; bottom: 0; width: 100%; height: 93.66%; object-fit: cover; object-position: top; }
+.iphone-screen img, .iphone-screen video { position: absolute; left: 0; bottom: 0; width: 100%; height: 93.66%; object-fit: cover; object-position: top; }
 .iphone-status { position: absolute; top: 0; left: 0; right: 0; height: 6.34%; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 1.2% 8.5% 0 11.5%; color: #fff; }
 .iphone-status b { font-family: var(--font-body); font-size: calc(var(--w) * .041); font-weight: 600; letter-spacing: -.01em; }
 .iphone-status svg { width: calc(var(--w) * .17); }
@@ -1048,7 +1049,8 @@ body { background: transparent; }
 
 /* --- Image (ou cadre « image à venir » tant qu'elle n'existe pas) --- */
 .shot { margin: 0; position: relative; overflow: hidden; aspect-ratio: var(--r, 4/3); border-radius: 24px; background: var(--tint-blue); }
-.shot img { width: 100%; height: 100%; object-fit: cover; transition: opacity .4s ease; }
+.shot img, .shot video { width: 100%; height: 100%; object-fit: cover; transition: opacity .4s ease; }
+.shot--video { background: #0B0B0D; }
 .shot-ph { display: none; }
 .shot.is-missing img { opacity: 0; }
 .shot.is-missing .shot-ph {
@@ -1168,7 +1170,7 @@ body { background: transparent; }
 .project { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 56px); padding: clamp(16px, 2vw, 24px); border-radius: 36px; background: var(--surface); box-shadow: var(--shadow); transition: transform .5s var(--ease); }
 .project--feature { background: #0B1B3F; color: #EEF3FF; }
 .project-media { display: block; overflow: hidden; border-radius: 24px; background: #0A0F1E; }
-.project-media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .9s var(--ease); }
+.project-media img, .project-media video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .9s var(--ease); }
 .project-media--empty { display: grid; place-items: center; aspect-ratio: 16 / 10; background: var(--tint-blue); }
 .project-media--empty { position: relative; }
 .project-media--empty img { position: absolute; left: 10%; top: 8%; width: 80%; height: 84%; aspect-ratio: auto; object-fit: contain; }
@@ -1183,7 +1185,7 @@ body { background: transparent; }
 .project .btn { justify-self: start; }
 @media (hover: hover) {
   a.project:hover { transform: translateY(-6px); }
-  a.project:hover .project-media img { transform: scale(1.04); }
+  a.project:hover .project-media img, a.project:hover .project-media video { transform: scale(1.04); }
   a.project:hover .project-go svg { transform: translateX(5px); }
 }
 
