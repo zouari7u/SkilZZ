@@ -365,6 +365,43 @@
     };
   }
 
+  // Le paysage du cercle : à chaque étape les ambiances se fondent l'une
+  // dans l'autre (CSS, classes is-navy / is-mono) et le soleil passe d'une
+  // place à l'autre en suivant un arc, au lieu d'un changement d'image sec.
+  // Seul le petit disque du soleil bouge : le paysage reste fixe, sinon le
+  // navigateur recompose tout le cercle arrondi à chaque image.
+  var srLand = stage && stage.querySelector('.stg-land');
+  var srSun = stage && stage.querySelector('.stg-sun');
+  // centre du soleil, en fraction du cercle, à chaque étape
+  var SUN = [{ x: .315, y: .29 }, { x: .715, y: .27 }, { x: .56, y: .2 }];
+  var srState = { sx: SUN[0].x, sy: SUN[0].y, arc: 0 };
+  var srTween;
+  function srRender() {
+    // le soleil fait 27 % du cercle : xPercent est relatif à sa taille
+    gsap.set(srSun, { xPercent: (srState.sx - .135) / .27 * 100, yPercent: (srState.sy - .135 - srState.arc) / .27 * 100, force3D: true });
+  }
+  function stageScene(i, instant) {
+    if (!srLand) return;
+    var to = SUN[i] || SUN[0];
+    if (srTween) srTween.kill();
+    if (instant || reduce) {
+      srState.sx = to.x; srState.sy = to.y; srState.arc = 0; srRender(); return;
+    }
+    var from = { sx: srState.sx, sy: srState.sy }, k = { t: 0 };
+    var lift = Math.min(.09, Math.abs(to.x - from.sx) * .22);
+    srTween = gsap.to(k, {
+      t: 1, duration: 1.25, ease: 'power2.inOut',
+      onUpdate: function () {
+        var t = k.t;
+        srState.sx = from.sx + (to.x - from.sx) * t;
+        srState.sy = from.sy + (to.y - from.sy) * t;
+        srState.arc = Math.sin(Math.PI * t) * lift;
+        srRender();
+      }
+    });
+  }
+  if (srLand) srRender();
+
   function setSvc(i) {
     if (i === svcIdx) return;
     var prev = svcIdx; svcIdx = i;
@@ -376,6 +413,7 @@
     stage.classList.toggle('is-sky', t === 'sky');
     stage.classList.toggle('is-mono', t === 'mono');
     var dir = prev < 0 ? 1 : (i > prev ? 1 : -1);
+    stageScene(i, prev < 0);
     if (prev >= 0) {
       devLoops[prev].pause();
       gsap.to(devs[prev], { yPercent: -18 * dir, rotation: -6 * dir, scale: .85, opacity: 0, duration: .45, ease: 'power2.in', overwrite: true, onComplete: function () { devs[prev].classList.remove('is-on'); } });

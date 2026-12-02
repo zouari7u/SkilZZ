@@ -210,6 +210,157 @@
     }
   }
 
+  // --- Studio : médaillons « Il monte » et « Il vise » ----------------------
+  // Même planche (kf-vol.webp), même taille d'oiseau et même décor d'eau que
+  // « Il plonge juste ». Les poses s'enchaînent comme sur le grand oiseau :
+  // battements continus en montée, sur-place, posé qui respire et cligne.
+  // Chaque boucle ne tourne que lorsque son médaillon est à l'écran.
+  var VD_F = { perch: 0, perchUp: 1, up: 2, mid: 3, down: 4, down2: 5, level: 6, rise: 7, upFeet: 8, upAlt: 10, crouch: 11, dive: 15 };
+  var VD_FLAP = ['up', 'mid', 'down', 'down2', 'upAlt', 'rise'];
+  var VD_HOVER = ['upFeet', 'mid', 'down', 'mid'];
+  function vdSprite(box) {
+    var spr = box.querySelector('.vd-spr'), lid = box.querySelector('.vd-lid'), last = -1;
+    return function (name) {
+      var i = VD_F[name];
+      if (i === last) return;
+      last = i;
+      spr.style.backgroundPosition = ((i % 4) / 3 * 100) + '% ' + (Math.floor(i / 4) / 3 * 100) + '%';
+      // la paupière n'est juste que sur les poses de profil posées
+      if (lid) lid.style.visibility = (name === 'perch' || name === 'crouch') ? '' : 'hidden';
+    };
+  }
+  function vdBez(a, b, c, u) {
+    var m = 1 - u;
+    return { x: m * m * a.x + 2 * m * u * b.x + u * u * c.x, y: m * m * a.y + 2 * m * u * b.y + u * u * c.y,
+      tx: 2 * m * (b.x - a.x) + 2 * u * (c.x - b.x), ty: 2 * m * (b.y - a.y) + 2 * u * (c.y - b.y) };
+  }
+  function vdWatch(el, tl) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) tl.play(); else tl.pause();
+      }, { threshold: .15 }).observe(el);
+    } else tl.play();
+  }
+  function vdBlink(lid) {
+    return gsap.timeline().to(lid, { scaleY: 1, duration: .07, ease: 'none' }).to(lid, { scaleY: 0, duration: .1, ease: 'none' });
+  }
+
+  // Il monte : posé sur un roseau au ras de l'eau, il décolle et monte en
+  // battant sans arrêt jusqu'en haut du médaillon, où il fait du sur-place.
+  var sr = document.getElementById('studioRise');
+  if (sr && window.gsap) {
+    var srBird = sr.querySelector('.vd-bird'), srReed = sr.querySelector('.vd-reed');
+    var srRip = sr.querySelector('.vd-ripple'), srLid = sr.querySelector('.vd-lid');
+    var srFrame = vdSprite(sr);
+    // coin haut gauche de l'oiseau (58 × 60) : pattes sur le haut du roseau
+    var r0 = { x: 5, y: 32.5 }, r1 = { x: 30, y: 22 }, r2 = { x: 46, y: -1 };
+    if (reduce) {
+      srFrame('perch');
+      gsap.set(srBird, { x: r0.x, y: r0.y });
+    } else {
+      var rs = { p: 0, t: 0, h: 0 };
+      var srTl = gsap.timeline({ repeat: -1, paused: true })
+        // 1. posé sur le roseau : il apparaît, respire, cligne
+        .set(srRip, { scale: .2, opacity: 0 })
+        .call(function () { srFrame('perch'); gsap.set(srBird, { x: r0.x, y: r0.y, rotation: 0, scale: 1, opacity: 0 }); gsap.set(srReed, { rotation: 0, scaleY: 1 }); })
+        .to(srBird, { opacity: 1, duration: .4, ease: 'power2.out' })
+        .add(vdBlink(srLid), '+=.45')
+        .to(srBird, { y: r0.y + 1.2, duration: .16, ease: 'sine.inOut', yoyo: true, repeat: 1 }, '+=.2')
+        // 2. il s'accroupit, le roseau plie sous lui
+        .call(srFrame, ['crouch'], '+=.2')
+        .to(srBird, { y: r0.y + 2.2, duration: .14, ease: 'power2.in' }, '<')
+        .to(srReed, { rotation: 5, scaleY: .96, duration: .14, ease: 'power2.in' }, '<')
+        // 3. décollage : le roseau se redresse en vibrant, rond dans l'eau
+        .call(srFrame, ['perchUp'])
+        .to(srReed, { rotation: 0, scaleY: 1, duration: 1.1, ease: 'elastic.out(1.2, .35)' })
+        .fromTo(srRip, { scale: .2, opacity: .7 }, { scale: 1.4, opacity: 0, duration: .8, ease: 'power2.out' }, '<')
+        // 4. montée en courbe, battements continus, corps qui penche vers le haut
+        .fromTo(rs, { p: 0, t: 0 }, {
+          p: 1, t: 1.35, duration: 1.35, ease: 'sine.inOut',
+          onUpdate: function () {
+            var b = vdBez(r0, r1, r2, rs.p);
+            var ang = Math.max(-26, Math.min(0, Math.atan2(b.ty, b.tx) * 180 / Math.PI));
+            var settle = rs.p > .8 ? (rs.p - .8) / .2 : 0;
+            gsap.set(srBird, { x: b.x, y: b.y + (rs.p < .12 ? -2 * Math.sin(rs.p / .12 * Math.PI) : 0), rotation: ang * (1 - settle * settle) });
+            if (rs.t > .06) srFrame(VD_FLAP[Math.floor(rs.t * 26) % VD_FLAP.length]);
+          }
+        }, '<.04')
+        // 5. tout en haut : sur-place, puis il s'efface en montant encore un peu
+        .fromTo(rs, { h: 0 }, {
+          h: 1, duration: 1.05, ease: 'none',
+          onUpdate: function () {
+            srFrame(VD_HOVER[Math.floor(rs.h * 14) % VD_HOVER.length]);
+            gsap.set(srBird, { y: r2.y + Math.sin(rs.h * Math.PI * 4) * 1.6 });
+          }
+        })
+        .to(srBird, { opacity: 0, duration: .45, ease: 'power1.in' }, '-=.4')
+        .to({}, { duration: .5 });
+      vdWatch(sr, srTl);
+    }
+  }
+
+  // Il vise : posé sur une branche, il suit longtemps un poisson qui passe
+  // sous l'eau (corps qui s'incline, clignements), puis plonge droit dessus.
+  var sa = document.getElementById('studioAim');
+  if (sa && window.gsap) {
+    var saBird = sa.querySelector('.vd-bird'), saFish = sa.querySelector('.vd-fish');
+    var saRip = sa.querySelector('.vd-ripple'), saLid = sa.querySelector('.vd-lid');
+    var saBranch = sa.querySelector('.vd-branch');
+    var saFrame = vdSprite(sa);
+    var a0 = { x: 14, y: 7 };            // posé : pattes sur la branche
+    var fishY = 104, fishEnd = 55;       // le poisson s'arrête sous le point d'impact
+    if (reduce) {
+      saFrame('perch');
+      gsap.set(saBird, { x: a0.x, y: a0.y, rotation: 6 });
+      gsap.set(saFish, { x: fishEnd, y: fishY, opacity: .4 });
+    } else {
+      var as = { p: 0 };
+      // le corps pivote autour des pattes
+      gsap.set(saBird, { transformOrigin: '56% 80%' });
+      var saTl = gsap.timeline({ repeat: -1, paused: true })
+        .set(saRip, { scale: .2, opacity: 0 })
+        .call(function () {
+          saFrame('perch');
+          gsap.set(saBird, { x: a0.x, y: a0.y, rotation: 0, scale: 1, opacity: 0 });
+          gsap.set(saFish, { x: 112, y: fishY, opacity: 0 });
+        })
+        .to(saBird, { opacity: 1, duration: .4, ease: 'power2.out' })
+        // 1. il observe : le poisson entre par la droite et approche lentement
+        .to(saFish, { opacity: .4, duration: .6, ease: 'none' }, '+=.1')
+        .to(saFish, { x: 74, duration: 1.5, ease: 'sine.inOut' }, '<')
+        .to(saBird, { rotation: 4, duration: .9, ease: 'sine.inOut' }, '<.4')
+        .add(vdBlink(saLid), '<.3')
+        // le poisson hésite, repart un peu en arrière : l'oiseau ne bouge pas
+        .to(saFish, { x: 80, duration: .7, ease: 'sine.inOut' })
+        .to(saBird, { y: a0.y + 1, duration: .16, ease: 'sine.inOut', yoyo: true, repeat: 1 }, '<.2')
+        .to(saFish, { x: fishEnd, duration: 1.3, ease: 'sine.inOut' })
+        .to(saBird, { rotation: 10, duration: 1.1, ease: 'sine.inOut' }, '<.1')
+        .add(vdBlink(saLid), '<.5')
+        // 2. il se ramasse sur la branche (qui plie un peu), puis plonge
+        .call(saFrame, ['crouch'], '+=.15')
+        .to(saBird, { y: a0.y + 2, duration: .14, ease: 'power2.in' }, '<')
+        .to(saBranch, { rotation: 1.2, duration: .14, ease: 'power2.in' }, '<')
+        .call(saFrame, ['dive'])
+        .to(saBranch, { rotation: 0, duration: .9, ease: 'elastic.out(1.1, .35)' })
+        .fromTo(as, { p: 0 }, {
+          p: 1, duration: .42, ease: 'power2.in',
+          onUpdate: function () {
+            var u = as.p;
+            gsap.set(saBird, {
+              x: a0.x + (-8) * u, y: a0.y + 2 + 41 * u, rotation: 10 + 14 * Math.min(1, u * 1.6),
+              scale: u > .7 ? 1 - .4 * ((u - .7) / .3) : 1,
+              opacity: u > .8 ? Math.max(0, 1 - (u - .8) / .17) : 1
+            });
+          }
+        }, '<')
+        // 3. impact : rond dans l'eau, le poisson a disparu
+        .to(saFish, { opacity: 0, duration: .12, ease: 'none' }, '-=.08')
+        .fromTo(saRip, { scale: .2, opacity: .9 }, { scale: 1.5, opacity: 0, duration: .75, ease: 'power2.out' }, '<')
+        .to({}, { duration: .6 });
+      vdWatch(sa, saTl);
+    }
+  }
+
   // et chaque fois que la page change de hauteur (images, mosaïque, question
   // ouverte…) : sinon un déclencheur calculé sur l'ancienne hauteur peut ne
   // jamais être atteint, et l'élément reste à moitié animé
