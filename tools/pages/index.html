@@ -3,12 +3,12 @@
       <div class="hero-copy">
         <p class="label" data-enter>Création de sites internet</p>
         <h1 class="hero-title" id="heroTitle">
-          <span class="wm"><span class="wi">On</span></span> <span class="wm"><span class="wi">crée</span></span> <span class="wm"><span class="wi">le</span></span> <span class="wm"><span class="wi">site</span></span> <span class="wm"><span class="wi">internet</span></span> <span class="wm"><span class="wi">de</span></span> <span class="wm"><span class="wi">votre</span></span>
-          <span class="wm wm--mark"><span class="wi"><em class="mark" id="heroMark">entreprise</em>.</span></span>
+          <span class="wm"><span class="wi">Un</span></span> <span class="wm"><span class="wi">site</span></span> <span class="wm"><span class="wi">qui</span></span> <span class="wm"><span class="wi">donne</span></span> <span class="wm"><span class="wi">envie</span></span> <span class="wm"><span class="wi">de</span></span> <span class="wm"><span class="wi">vous</span></span>
+          <span class="wm wm--mark"><span class="wi"><em class="mark" id="heroMark">appeler</em>.</span></span>
         </h1>
         <p class="hero-sub" data-enter>
-          Un site à votre image, rapide sur téléphone, que vous modifiez vous-même. On crée aussi des applications
-          mobiles et des logiciels sur mesure. Vous parlez à la même personne du début à la fin.
+          On crée votre site internet&nbsp;: à votre image, rapide sur téléphone, et vous le modifiez vous-même.
+          Besoin d'une application ou d'un logiciel&nbsp;? On s'en occupe aussi, avec la même personne du début à la fin.
         </p>
         <div class="hero-ctas" data-enter>
           <a href="contact.html" class="btn btn--primary fill-btn"><span>Demander un devis gratuit</span><svg><use href="#i-arrow"/></svg></a>
@@ -108,18 +108,178 @@
     <!-- Invitation à descendre : une goutte glisse le long d'un fil et
          s'éteint en rond dans l'eau. Fixée en bas de l'écran tant qu'on
          n'a pas commencé à descendre (assets/js/scenes.js). -->
-    <a href="#services" class="scroll-cue" id="scrollCue" aria-label="Descendre vers la suite de la page">
+    <a href="#strip" class="scroll-cue" id="scrollCue" aria-label="Descendre vers la suite de la page">
       <span class="scroll-cue-word" aria-hidden="true">Défiler</span>
       <span class="scroll-cue-line" aria-hidden="true"><i></i></span>
       <span class="scroll-cue-ring" aria-hidden="true"></span>
     </a>
+
+    <!-- INDEX DES SERVICES ============================================== -->
+    <nav class="strip" id="strip" aria-label="Services du studio">
+      <div class="strip-inner">
+        <a class="strip-item" href="site-web.html">
+          <span class="strip-top"><span class="strip-num">01</span><svg class="strip-arr" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <strong class="strip-name">Sites internet</strong>
+          <span class="strip-desc">Présenter votre activité ou vendre en ligne</span>
+        </a>
+        <a class="strip-item" href="application-mobile.html">
+          <span class="strip-top"><span class="strip-num">02</span><svg class="strip-arr" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <strong class="strip-name">Applications mobiles</strong>
+          <span class="strip-desc">Pour iPhone et Android</span>
+        </a>
+        <a class="strip-item" href="saas.html">
+          <span class="strip-top"><span class="strip-num">03</span><svg class="strip-arr" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <strong class="strip-name">Logiciels sur mesure</strong>
+          <span class="strip-desc">Pour vos clients ou votre équipe</span>
+        </a>
+        <a class="strip-item" href="conseil.html">
+          <span class="strip-top"><span class="strip-num">04</span><svg class="strip-arr" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <strong class="strip-name">Conseil</strong>
+          <span class="strip-desc">Choisir les bons outils</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- CE QU'ON FABRIQUE : deux rangées d'images qui défilent ========== -->
+    <section class="collage-sec" id="travaux">
+      <header class="head head--split">
+        <div>
+          <p class="label">Ce qu'on crée</p>
+          <h2 class="split">Sites, applications, logiciels&nbsp;: tout est fait sur mesure pour vous.</h2>
+        </div>
+        <a href="services.html" class="btn btn--ghost fill-btn"><span>Voir tous nos services</span><svg><use href="#i-arrow"/></svg></a>
+      </header>
+      <div class="collage" aria-label="Exemples de ce que le studio conçoit">
+        <div class="collage-row">
+          <div class="collage-track">
+            {{img:col-site}}{{img:app-main}}{{img:col-saas}}{{img:saas-onboarding}}
+          </div>
+          <div class="collage-track" aria-hidden="true">
+            {{img:col-site}}{{img:app-main}}{{img:col-saas}}{{img:saas-onboarding}}
+          </div>
+        </div>
+        <div class="collage-row collage-row--rev">
+          <div class="collage-track">
+            {{img:col-app}}{{img:site-mobile}}{{img:site-boutique}}{{img:saas-mobile}}
+          </div>
+          <div class="collage-track" aria-hidden="true">
+            {{img:col-app}}{{img:site-mobile}}{{img:site-boutique}}{{img:saas-mobile}}
+          </div>
+        </div>
+      </div>
+      <p class="collage-note">Ces écrans sont des exemples dessinés pour montrer nos services. Ce ne sont pas des projets clients.</p>
+    </section>
+
+    <!-- INCLUS DANS CHAQUE PROJET : encarts animés ======================== -->
+    <section class="bento-sec" id="inclus">
+      <header class="head">
+        <p class="label">Ce que vous obtenez</p>
+        <h2 class="split">Inclus dans chaque projet</h2>
+      </header>
+
+      <div class="bento">
+        <article class="cell cell--speed" data-perch="70">
+          <div class="cell-visual" aria-hidden="true"><div class="cv-in">
+            <div class="gauge"><svg viewBox="0 0 120 120"><circle class="gauge-track" cx="60" cy="60" r="50"/><circle class="gauge-fill" cx="60" cy="60" r="50"/></svg><span class="gauge-dot"></span></div></div>
+          </div>
+          <h3>Rapide, même en 4G</h3>
+          <p>Un visiteur qui attend s'en va. On allège les images et les pages pour qu'elles s'ouvrent vite, même en 4G.</p>
+        </article>
+
+        <article class="cell cell--device cell--wide">
+          <div class="cell-visual" aria-hidden="true"><div class="cv-in">
+            <div class="morph" id="morph"><span class="morph-bar"><i></i><i></i><i></i></span><span class="morph-hero"></span><span class="morph-row"><i></i><i></i><i></i></span></div>
+            <div class="morph-labels"><span class="is-on">Ordinateur</span><span>Tablette</span><span>Téléphone</span></div></div>
+          </div>
+          <h3>Pensé pour le téléphone</h3>
+          <p>La plupart des visiteurs arrivent depuis leur téléphone. On dessine d'abord pour lui, puis pour la tablette et l'ordinateur.</p>
+        </article>
+
+        <article class="cell cell--motion cell--tall">
+          <div class="cell-visual" aria-hidden="true">
+            <div class="demo" id="demo">
+              <div class="demo-screen" id="demoScreen">
+                <span class="demo-chip"><i></i><span id="demoChip">Apparition des blocs</span></span>
+                <!-- 1. apparition au défilement -->
+                <div class="ds ds--reveal">
+                  <div class="dr-nav"><b></b><i></i><i></i></div>
+                  <p class="dr-title"><span class="m"><span>Votre</span></span> <span class="m"><span>marque,</span></span> <span class="m"><span>en</span></span> <span class="m"><span>mouvement.</span></span></p>
+                  <span class="dr-line"></span><span class="dr-line dr-line--s"></span>
+                  <div class="dr-cards"><i></i><i></i><i></i></div>
+                  <div class="dr-cards dr-cards--wide"><i></i><i></i></div>
+                  <span class="dr-line dr-line--t"></span><span class="dr-line dr-line--s"></span>
+                  <div class="dr-cards"><i></i><i></i><i></i></div>
+                </div>
+                <!-- 2. micro-interaction -->
+                <div class="ds ds--button">
+                  <p class="db-label">Votre message</p>
+                  <div class="db-field"><span class="db-text"></span><i class="db-caret"></i></div>
+                  <span class="db-btn"><i class="db-ripple"></i><span class="db-t1">Envoyer</span><span class="db-t2"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Envoyé</span></span>
+                </div>
+                <!-- 3. chargement -->
+                <div class="ds ds--load">
+                  <div class="dl-card">
+                    <div class="dl-skel"><i></i><i></i><i class="s"></i></div>
+                    <div class="dl-real"><p>Ventes du mois</p><b class="dl-num">0</b><span class="dl-up">+24 %</span>
+                      <span class="dl-bars"><i style="--h:.38"></i><i style="--h:.52"></i><i style="--h:.45"></i><i style="--h:.66"></i><i style="--h:.58"></i><i style="--h:.8"></i><i style="--h:.95"></i></span></div>
+                  </div>
+                  <div class="dl-rows"><span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span></div>
+                </div>
+                <!-- 4. transition de page -->
+                <div class="ds ds--trans">
+                  <div class="dt-grid"><i></i><i></i><i></i><i></i></div>
+                  <div class="dt-page"><span class="dt-hero"></span><span class="dt-l"></span><span class="dt-l dt-l--s"></span><span class="dt-btn"></span></div>
+                </div>
+                <svg class="demo-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8.2-6.2 1.4 3.6 6.6-2.6 1.4-3.6-6.6L5.6 18z" fill="#0B1B3F" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="demo-bar" aria-hidden="true"><i id="reelHead"></i></div>
+            </div>
+          </div>
+          <h3>Un site vivant</h3>
+          <p>De petits mouvements montrent à vos visiteurs où cliquer et ce qui se passe à l'écran.</p>
+        </article>
+
+        <article class="cell cell--seo" data-perch="74">
+          <div class="cell-visual" aria-hidden="true"><div class="cv-in">
+            <div class="search"><span class="search-ico"></span><span class="search-text" id="searchText"></span><span class="search-caret"></span></div>
+            <div class="result" id="searchResult"><b>Votre outil</b><i></i><i class="s"></i></div></div>
+          </div>
+          <h3>Seulement ce qu'il vous faut</h3>
+          <p>Avant de créer quoi que ce soit, on regarde ce qui existe déjà. Si un outil existant vous suffit, on vous le dit.</p>
+        </article>
+
+        <article class="cell cell--admin">
+          <div class="cell-visual" aria-hidden="true"><div class="cv-in">
+            <div class="editor"><span class="editor-label">Titre de la page</span><span class="editor-field"><span id="editorText">Nouvelle collection</span><i class="editor-caret"></i></span>
+              <span class="editor-row"><span>Publier</span><span class="switch" id="editorSwitch"><i></i></span></span></div></div>
+          </div>
+          <h3>Vous changez un prix vous-même</h3>
+          <p>Pour changer un prix ou une photo, pas besoin de nous appeler&nbsp;: vous le faites depuis votre espace de gestion.</p>
+        </article>
+
+        <article class="cell cell--chat">
+          <div class="cell-visual" aria-hidden="true"><div class="cv-in">
+            <div class="chat" id="chat">
+              <img class="chat-avatar" src="assets/img/mascotte/agent-avatar.webp" alt="" width="46" height="46" loading="lazy" decoding="async">
+              <div class="chat-lines">
+                <span class="msg msg--in">Voici le dessin de la page d'accueil.</span>
+                <span class="msg msg--out">On garde le bleu, on valide.</span>
+                <span class="msg msg--in">Parfait, je commence à construire le site.</span>
+              </div>
+            </div></div>
+          </div>
+          <h3>Un seul contact, du début à la fin</h3>
+          <p>Du premier appel à la mise en ligne, vous parlez à quelqu'un qui connaît votre projet.</p>
+        </article>
+      </div>
+    </section>
 
     <!-- SERVICES : les cartes défilent à gauche ; à droite, l'écran du
          service en cours reste à l'écran et l'oiseau se pose dessus ===== -->
     <section class="services" id="services">
       <header class="head">
         <p class="label">Services</p>
-        <h2 class="split">Ce qu'on fait pour vous</h2>
+        <h2 class="split">De votre idée au site en ligne</h2>
       </header>
 
       <div class="svc-wrap">
@@ -128,7 +288,7 @@
             <figure class="svc-art" aria-hidden="true"><img src="assets/img/mascotte/kf-site.webp" alt="" width="1175" height="1100" loading="lazy" decoding="async"></figure>
             <div class="svc-card" data-perch="88">
               <p class="svc-num"><b>01</b>Sites</p>
-              <h3>Un site qui donne envie de vous appeler.</h3>
+              <h3>Votre vitrine, ouverte jour et nuit.</h3>
               <p class="svc-lead">Pour présenter votre activité ou vendre en ligne. Rapide sur téléphone, et vous changez un texte ou un prix vous-même.</p>
               <ul class="deliv"><li><svg><use href="#i-check"/></svg>Le dessin du site, validé avec vous</li><li><svg><use href="#i-check"/></svg>Le site en ligne à votre adresse (votre-nom.fr)</li><li><svg><use href="#i-check"/></svg>Un espace simple pour tout modifier, et une heure pour l'apprendre</li></ul>
               <ul class="tags"><li>À votre image</li><li>Vente en ligne</li><li>Facile à modifier</li></ul>
@@ -249,11 +409,33 @@
       </div>
     </section>
 
+    <!-- STUDIO MOUMOUS : le partenaire, en noir et blanc ================= -->
+    <section class="moumous" id="moumous" aria-labelledby="moumousTitle">
+      <div class="moumous-panel" data-reveal>
+        <div class="moumous-media">
+          <p class="moumous-vert" aria-hidden="true">STUDIO MOUMOUS</p>
+          {{viseur}}
+        </div>
+        <div class="moumous-copy">
+          <p class="moumous-duo"><img src="assets/img/favicon-kf.svg" width="32" height="32" alt="" loading="lazy"><span>ZkilZ</span><i aria-hidden="true">×</i><img src="assets/img/moumous/moumous-logo.webp" width="32" height="32" alt="" loading="lazy"><span>Studio Moumous</span></p>
+          <h2 id="moumousTitle">On crée votre site. Studio Moumous le fait connaître.</h2>
+          <p class="moumous-lead">Pour vos réseaux sociaux, vos vidéos et votre publicité, on travaille avec Studio Moumous. Les deux équipes se parlent, et vous gardez un seul contact&nbsp;: nous.</p>
+          <ul class="moumous-list">
+            <li><b>Marketing</b><span>Stratégie, campagnes et suivi des résultats.</span></li>
+            <li><b>Vidéo</b><span>Vidéos courtes et animations, du tournage au montage.</span></li>
+            <li><b>Réseaux sociaux</b><span>Images et publications pour vos réseaux.</span></li>
+            <li><b>Promotion</b><span>Faire connaître votre lancement, y compris sur Google.</span></li>
+          </ul>
+          <a href="reseaux-sociaux.html" class="btn btn--light fill-btn" data-fill="#D9D9D9"><span>Voir ce que fait Studio Moumous</span><svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
     <!-- MÉTHODE ========================================================= -->
     <section class="method" id="methode">
       <header class="head">
         <p class="label">Comment ça marche</p>
-        <h2 class="split">Comment ça se passe, en trois étapes</h2>
+        <h2 class="split">Trois étapes, et votre site est en ligne</h2>
       </header>
 
       <div class="steps" id="steps">
@@ -284,6 +466,19 @@
         <li><svg><use href="#i-check"/></svg>La même personne du début à la fin</li>
       </ul>
       <p class="sec-more"><a href="methode.html" class="btn btn--ghost fill-btn"><span>Voir les étapes en détail</span><svg><use href="#i-arrow"/></svg></a></p>
+    </section>
+
+    <!-- LE STUDIO ======================================================= -->
+    <section class="split-sec" id="studio">
+      <div class="split-row">
+        <div class="split-media" data-reveal>{{img:studio-bureau}}</div>
+        <div class="split-copy" data-reveal>
+          <p class="label">Le studio</p>
+          <h2>La personne qui dessine votre site le construit aussi.</h2>
+          <p>Le dessin et la construction se font au même endroit&nbsp;: aucune information ne se perd entre deux équipes.</p>
+          <a href="studio.html" class="btn btn--ghost fill-btn"><span>Qui sommes-nous</span><svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
     </section>
 
     <!-- QUESTIONS ======================================================= -->
