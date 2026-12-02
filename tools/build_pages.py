@@ -101,6 +101,17 @@ FALLBACK = {
     'moumous-identite': 'reseaux-charte', 'moumous-referencement': 'col-grille',
 }
 
+# Vidéos en boucle qui remplacent certaines illustrations (même cadre .shot).
+VIDEOS = {
+    'svc-site': 'zkilz-site.mp4',
+    'col-site': 'zkilz-site.mp4',
+    'svc-app': 'zkilz-app.mp4',
+    'col-app': 'zkilz-app.mp4',
+    'svc-saas': 'zkilz-saas.mp4',
+    'col-saas': 'zkilz-saas.mp4',
+    'moumous-hero': 'moumous-studio.mp4',
+}
+
 
 def has_image(name):
     return os.path.exists(os.path.join(ROOT, IMG_DIR, name + '.webp'))
@@ -118,6 +129,12 @@ def figure(name, extra=''):
     w, h = ratio_px(r)
     cls = ('shot ' + ('shot--real ' if fam in ('capture', 'photo') else '') + extra).strip()
     src = name if (has_image(name) or name not in FALLBACK) else FALLBACK[name]
+    vid = VIDEOS.get(name)
+    if vid and os.path.exists(os.path.join(ROOT, 'assets/video', vid)):
+        poster = ' poster="%s/%s.webp"' % (IMG_DIR, src) if has_image(src) else ''
+        return ('<figure class="%s" style="--r:%s"><video src="assets/video/%s"%s autoplay muted loop playsinline '
+                'preload="metadata" width="1080" height="608" aria-label="%s"></video></figure>') % (
+            cls, r, vid, poster, html.escape(alt, quote=True))
     # version 800 px : le navigateur la prend quand l'image s'affiche petite
     small = ''
     if has_image(src + '-800'):
