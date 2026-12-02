@@ -28,7 +28,7 @@ IMG_DIR = 'assets/img/pages'
 # ---------------------------------------------------------------------------
 PAGES = [
     ('index', 'ZkilZ : sites, applications et outils sur mesure',
-     "Studio digital : ZkilZ conçoit et développe votre site web, votre application mobile, votre SaaS et vos outils métier sur mesure. Premier échange gratuit.", None),
+     "Studio digital : ZkilZ conçoit et développe votre site web, votre application mobile, votre SaaS et vos outils métier sur mesure. Premier échange gratuit.", 'index'),
     ('services', 'Services : site web, application, SaaS et conseil | ZkilZ',
      "Création de site web, application mobile iOS et Android, SaaS et outils métier, conseil : tous les services du studio ZkilZ, conçus et développés sur mesure.", 'services'),
     ('site-web', 'Création de site web sur mesure et e-commerce | ZkilZ',
@@ -70,7 +70,7 @@ SERVICE_PAGES = {
     'reseaux-sociaux': ('Réseaux sociaux, marketing et référencement', 'Marketing digital et référencement'),
 }
 
-NAV = [('services', 'Services'), ('realisations', 'Réalisations'), ('methode', 'Méthode'), ('studio', 'Studio')]
+NAV = [('index', 'Accueil'), ('services', 'Services'), ('realisations', 'Réalisations'), ('methode', 'Méthode'), ('studio', 'Studio')]
 
 SERVICES = [
     ('site-web', 'Site web'), ('application-mobile', 'Application mobile'),
@@ -101,6 +101,17 @@ FALLBACK = {
     'moumous-identite': 'reseaux-charte', 'moumous-referencement': 'col-grille',
 }
 
+# Vidéos en boucle qui remplacent certaines illustrations (même cadre .shot).
+VIDEOS = {
+    'svc-site': 'zkilz-site.mp4',
+    'col-site': 'zkilz-site.mp4',
+    'svc-app': 'zkilz-app.mp4',
+    'col-app': 'zkilz-app.mp4',
+    'svc-saas': 'zkilz-saas.mp4',
+    'col-saas': 'zkilz-saas.mp4',
+    'moumous-hero': 'moumous-studio.mp4',
+}
+
 
 def has_image(name):
     return os.path.exists(os.path.join(ROOT, IMG_DIR, name + '.webp'))
@@ -118,6 +129,12 @@ def figure(name, extra=''):
     w, h = ratio_px(r)
     cls = ('shot ' + ('shot--real ' if fam in ('capture', 'photo') else '') + extra).strip()
     src = name if (has_image(name) or name not in FALLBACK) else FALLBACK[name]
+    vid = VIDEOS.get(name)
+    if vid and os.path.exists(os.path.join(ROOT, 'assets/video', vid)):
+        poster = ' poster="%s/%s.webp"' % (IMG_DIR, src) if has_image(src) else ''
+        return ('<figure class="%s" style="--r:%s"><video src="assets/video/%s"%s autoplay muted loop playsinline '
+                'preload="metadata" width="1080" height="608" aria-label="%s"></video></figure>') % (
+            cls, r, vid, poster, html.escape(alt, quote=True))
     # version 800 px : le navigateur la prend quand l'image s'affiche petite
     small = ''
     if has_image(src + '-800'):
@@ -218,8 +235,19 @@ HEAD = '''<!doctype html>
           <svg class="ts-moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg>
         </span>
       </label>
+      <button type="button" class="nav-burger" id="navBurger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
     </div>
   </nav>
+
+  <div class="nav-menu" id="navMenu" hidden data-lenis-prevent>
+    <nav class="nav-menu-links" aria-label="Menu">
+{menu}
+    </nav>
+    <div class="nav-menu-foot">
+      <a href="contact.html" class="btn btn--light nav-menu-cta"><span>Parler de votre projet</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p>Sites · Applications · SaaS · Conseil</p>
+    </div>
+  </div>
 '''
 
 FOOT = '''
@@ -570,7 +598,10 @@ def build():
         nav = '\n'.join('        <li><a href="%s.html"%s>%s</a></li>' % (
             slug, ' aria-current="page"' if slug == active else '', label) for slug, label in NAV)
         svc_links = '\n'.join('        <a href="%s.html">%s</a>' % s for s in SERVICES)
-        out = HEAD.format(title=html.escape(title), desc=html.escape(desc, quote=True), page=page, nav=nav, logo=LOGO,
+        menu = '\n'.join('      <a href="%s.html" style="--i:%d"%s><small>%02d</small><span>%s</span></a>' % (
+            slug, i, ' aria-current="page"' if slug == active or (slug == 'contact' and page == 'contact') else '', i + 1, label)
+            for i, (slug, label) in enumerate(NAV + [('contact', 'Contact')]))
+        out = HEAD.format(title=html.escape(title), desc=html.escape(desc, quote=True), page=page, nav=nav, menu=menu, logo=LOGO,
                           url=page_url(page), site=SITE_URL, og_type='article' if page == 'mm-fragrances' else 'website',
                           robots='noindex, follow' if page == '404' else 'index, follow, max-image-preview:large, max-snippet:-1',
                           jsonld=jsonld(page, title, desc, main),

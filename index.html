@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/main.css?v=2e3f604f">
+  <link rel="stylesheet" href="assets/css/main.css?v=cc8a19fc">
 </head>
 <body class="page-index">
 <!-- Page générée par tools/build_pages.py : modifiez tools/pages/index.html puis relancez le script. -->
@@ -133,6 +133,7 @@
       <button type="button" class="nav-arrow nav-arrow--l" aria-label="Lien précédent" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <ul class="nav-links" id="navLinks">
         <li class="nav-pill" aria-hidden="true"></li>
+        <li><a href="index.html" aria-current="page">Accueil</a></li>
         <li><a href="services.html">Services</a></li>
         <li><a href="realisations.html">Réalisations</a></li>
         <li><a href="methode.html">Méthode</a></li>
@@ -150,8 +151,24 @@
           <svg class="ts-moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></svg>
         </span>
       </label>
+      <button type="button" class="nav-burger" id="navBurger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
     </div>
   </nav>
+
+  <div class="nav-menu" id="navMenu" hidden data-lenis-prevent>
+    <nav class="nav-menu-links" aria-label="Menu">
+      <a href="index.html" style="--i:0" aria-current="page"><small>01</small><span>Accueil</span></a>
+      <a href="services.html" style="--i:1"><small>02</small><span>Services</span></a>
+      <a href="realisations.html" style="--i:2"><small>03</small><span>Réalisations</span></a>
+      <a href="methode.html" style="--i:3"><small>04</small><span>Méthode</span></a>
+      <a href="studio.html" style="--i:4"><small>05</small><span>Studio</span></a>
+      <a href="contact.html" style="--i:5"><small>06</small><span>Contact</span></a>
+    </nav>
+    <div class="nav-menu-foot">
+      <a href="contact.html" class="btn btn--light nav-menu-cta"><span>Parler de votre projet</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p>Sites · Applications · SaaS · Conseil</p>
+    </div>
+  </div>
 
   <main>
     <!-- HERO ============================================================ -->
@@ -261,15 +278,40 @@
       </div>
     </section>
 
-    <!-- BANDEAU DES SERVICES ============================================ -->
-    <div class="strip" id="strip" aria-label="Ce que fait le studio">
-      <div class="strip-track">
-        <ul>
-          <li>Sites vitrines</li><li>E-commerce</li><li>Applications iOS et Android</li><li>SaaS</li>
-          <li>Outils métier</li><li>Audit de vos outils</li><li>Passage au sur mesure</li><li>Intégrations</li>
-        </ul>
+    <!-- Invitation à descendre : une goutte glisse le long d'un fil et
+         s'éteint en rond dans l'eau. Fixée en bas de l'écran tant qu'on
+         n'a pas commencé à descendre (assets/js/scenes.js). -->
+    <a href="#strip" class="scroll-cue" id="scrollCue" aria-label="Descendre vers la suite de la page">
+      <span class="scroll-cue-word" aria-hidden="true">Défiler</span>
+      <span class="scroll-cue-line" aria-hidden="true"><i></i></span>
+      <span class="scroll-cue-ring" aria-hidden="true"></span>
+    </a>
+
+    <!-- INDEX DES SERVICES ============================================== -->
+    <nav class="strip" id="strip" aria-label="Services du studio">
+      <div class="strip-inner">
+        <a class="strip-item" href="site-web.html">
+          <span class="strip-top"><span class="strip-num">01</span><svg class="strip-arr" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <strong class="strip-name">Sites web</strong>
+          <span class="strip-desc">Vitrines, e-commerce, back-office</span>
+        </a>
+        <a class="strip-item" href="application-mobile.html">
+          <span class="strip-top"><span class="strip-num">02</span><svg class="strip-arr" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <strong class="strip-name">Applications mobiles</strong>
+          <span class="strip-desc">iOS, Android, prototypes cliquables</span>
+        </a>
+        <a class="strip-item" href="saas.html">
+          <span class="strip-top"><span class="strip-num">03</span><svg class="strip-arr" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <strong class="strip-name">SaaS &amp; outils métier</strong>
+          <span class="strip-desc">Logiciels en ligne, intégrations</span>
+        </a>
+        <a class="strip-item" href="conseil.html">
+          <span class="strip-top"><span class="strip-num">04</span><svg class="strip-arr" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <strong class="strip-name">Conseil &amp; transition</strong>
+          <span class="strip-desc">Audit, passage au sur mesure</span>
+        </a>
       </div>
-    </div>
+    </nav>
 
     <!-- CE QU'ON FABRIQUE : deux rangées d'images qui défilent ========== -->
     <section class="collage-sec" id="travaux">
@@ -283,18 +325,18 @@
       <div class="collage" aria-label="Exemples de ce que le studio conçoit">
         <div class="collage-row">
           <div class="collage-track">
-            <figure class="shot" style="--r:4/3"><img src="assets/img/pages/col-site.webp" srcset="assets/img/pages/col-site-800.webp 800w, assets/img/pages/col-site.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Un site vitrine affiché sur un ordinateur portable" width="1600" height="1200" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>col-site.webp</b></figcaption></figure><figure class="shot" style="--r:3/4"><img src="assets/img/pages/app-main.webp" srcset="assets/img/pages/app-main-800.webp 800w, assets/img/pages/app-main.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="L&#x27;écran d&#x27;accueil de l&#x27;application, entouré de deux cartes" width="1600" height="2133" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>app-main.webp</b></figcaption></figure><figure class="shot" style="--r:4/3"><img src="assets/img/pages/col-saas.webp" srcset="assets/img/pages/col-saas-800.webp 800w, assets/img/pages/col-saas.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Un tableau de bord de logiciel en ligne sur un grand écran" width="1600" height="1200" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>col-saas.webp</b></figcaption></figure><figure class="shot" style="--r:16/9"><img src="assets/img/pages/saas-onboarding.webp" srcset="assets/img/pages/saas-onboarding-800.webp 800w, assets/img/pages/saas-onboarding.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Les trois étapes d&#x27;inscription d&#x27;un logiciel en ligne" width="1600" height="900" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>saas-onboarding.webp</b></figcaption></figure>
+            <figure class="shot" style="--r:4/3"><video src="assets/video/zkilz-site.mp4" poster="assets/img/pages/col-site.webp" autoplay muted loop playsinline preload="metadata" width="1080" height="608" aria-label="Un site vitrine affiché sur un ordinateur portable"></video></figure><figure class="shot" style="--r:3/4"><img src="assets/img/pages/app-main.webp" srcset="assets/img/pages/app-main-800.webp 800w, assets/img/pages/app-main.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="L&#x27;écran d&#x27;accueil de l&#x27;application, entouré de deux cartes" width="1600" height="2133" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>app-main.webp</b></figcaption></figure><figure class="shot" style="--r:4/3"><video src="assets/video/zkilz-saas.mp4" poster="assets/img/pages/col-saas.webp" autoplay muted loop playsinline preload="metadata" width="1080" height="608" aria-label="Un tableau de bord de logiciel en ligne sur un grand écran"></video></figure><figure class="shot" style="--r:16/9"><img src="assets/img/pages/saas-onboarding.webp" srcset="assets/img/pages/saas-onboarding-800.webp 800w, assets/img/pages/saas-onboarding.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Les trois étapes d&#x27;inscription d&#x27;un logiciel en ligne" width="1600" height="900" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>saas-onboarding.webp</b></figcaption></figure>
           </div>
           <div class="collage-track" aria-hidden="true">
-            <figure class="shot" style="--r:4/3"><img src="assets/img/pages/col-site.webp" srcset="assets/img/pages/col-site-800.webp 800w, assets/img/pages/col-site.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Un site vitrine affiché sur un ordinateur portable" width="1600" height="1200" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>col-site.webp</b></figcaption></figure><figure class="shot" style="--r:3/4"><img src="assets/img/pages/app-main.webp" srcset="assets/img/pages/app-main-800.webp 800w, assets/img/pages/app-main.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="L&#x27;écran d&#x27;accueil de l&#x27;application, entouré de deux cartes" width="1600" height="2133" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>app-main.webp</b></figcaption></figure><figure class="shot" style="--r:4/3"><img src="assets/img/pages/col-saas.webp" srcset="assets/img/pages/col-saas-800.webp 800w, assets/img/pages/col-saas.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Un tableau de bord de logiciel en ligne sur un grand écran" width="1600" height="1200" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>col-saas.webp</b></figcaption></figure><figure class="shot" style="--r:16/9"><img src="assets/img/pages/saas-onboarding.webp" srcset="assets/img/pages/saas-onboarding-800.webp 800w, assets/img/pages/saas-onboarding.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Les trois étapes d&#x27;inscription d&#x27;un logiciel en ligne" width="1600" height="900" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>saas-onboarding.webp</b></figcaption></figure>
+            <figure class="shot" style="--r:4/3"><video src="assets/video/zkilz-site.mp4" poster="assets/img/pages/col-site.webp" autoplay muted loop playsinline preload="metadata" width="1080" height="608" aria-label="Un site vitrine affiché sur un ordinateur portable"></video></figure><figure class="shot" style="--r:3/4"><img src="assets/img/pages/app-main.webp" srcset="assets/img/pages/app-main-800.webp 800w, assets/img/pages/app-main.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="L&#x27;écran d&#x27;accueil de l&#x27;application, entouré de deux cartes" width="1600" height="2133" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>app-main.webp</b></figcaption></figure><figure class="shot" style="--r:4/3"><video src="assets/video/zkilz-saas.mp4" poster="assets/img/pages/col-saas.webp" autoplay muted loop playsinline preload="metadata" width="1080" height="608" aria-label="Un tableau de bord de logiciel en ligne sur un grand écran"></video></figure><figure class="shot" style="--r:16/9"><img src="assets/img/pages/saas-onboarding.webp" srcset="assets/img/pages/saas-onboarding-800.webp 800w, assets/img/pages/saas-onboarding.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Les trois étapes d&#x27;inscription d&#x27;un logiciel en ligne" width="1600" height="900" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>saas-onboarding.webp</b></figcaption></figure>
           </div>
         </div>
         <div class="collage-row collage-row--rev">
           <div class="collage-track">
-            <figure class="shot" style="--r:4/3"><img src="assets/img/pages/col-app.webp" srcset="assets/img/pages/col-app-800.webp 800w, assets/img/pages/col-app.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Deux écrans d&#x27;une application de réservation sur téléphone" width="1600" height="1200" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>col-app.webp</b></figcaption></figure><figure class="shot" style="--r:3/4"><img src="assets/img/pages/site-mobile.webp" srcset="assets/img/pages/site-mobile-800.webp 800w, assets/img/pages/site-mobile.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Un site vu sur téléphone, avec le menu ouvert" width="1600" height="2133" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>site-mobile.webp</b></figcaption></figure><figure class="shot" style="--r:4/3"><img src="assets/img/pages/site-boutique.webp" srcset="assets/img/pages/site-boutique-800.webp 800w, assets/img/pages/site-boutique.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Une fiche produit de boutique en ligne avec le bouton d&#x27;achat" width="1600" height="1200" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>site-boutique.webp</b></figcaption></figure><figure class="shot" style="--r:3/4"><img src="assets/img/pages/saas-mobile.webp" srcset="assets/img/pages/saas-mobile-800.webp 800w, assets/img/pages/saas-mobile.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Le même logiciel, sur téléphone" width="1600" height="2133" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>saas-mobile.webp</b></figcaption></figure>
+            <figure class="shot" style="--r:4/3"><video src="assets/video/zkilz-app.mp4" poster="assets/img/pages/col-app.webp" autoplay muted loop playsinline preload="metadata" width="1080" height="608" aria-label="Deux écrans d&#x27;une application de réservation sur téléphone"></video></figure><figure class="shot" style="--r:3/4"><img src="assets/img/pages/site-mobile.webp" srcset="assets/img/pages/site-mobile-800.webp 800w, assets/img/pages/site-mobile.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Un site vu sur téléphone, avec le menu ouvert" width="1600" height="2133" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>site-mobile.webp</b></figcaption></figure><figure class="shot" style="--r:4/3"><img src="assets/img/pages/site-boutique.webp" srcset="assets/img/pages/site-boutique-800.webp 800w, assets/img/pages/site-boutique.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Une fiche produit de boutique en ligne avec le bouton d&#x27;achat" width="1600" height="1200" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>site-boutique.webp</b></figcaption></figure><figure class="shot" style="--r:3/4"><img src="assets/img/pages/saas-mobile.webp" srcset="assets/img/pages/saas-mobile-800.webp 800w, assets/img/pages/saas-mobile.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Le même logiciel, sur téléphone" width="1600" height="2133" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>saas-mobile.webp</b></figcaption></figure>
           </div>
           <div class="collage-track" aria-hidden="true">
-            <figure class="shot" style="--r:4/3"><img src="assets/img/pages/col-app.webp" srcset="assets/img/pages/col-app-800.webp 800w, assets/img/pages/col-app.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Deux écrans d&#x27;une application de réservation sur téléphone" width="1600" height="1200" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>col-app.webp</b></figcaption></figure><figure class="shot" style="--r:3/4"><img src="assets/img/pages/site-mobile.webp" srcset="assets/img/pages/site-mobile-800.webp 800w, assets/img/pages/site-mobile.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Un site vu sur téléphone, avec le menu ouvert" width="1600" height="2133" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>site-mobile.webp</b></figcaption></figure><figure class="shot" style="--r:4/3"><img src="assets/img/pages/site-boutique.webp" srcset="assets/img/pages/site-boutique-800.webp 800w, assets/img/pages/site-boutique.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Une fiche produit de boutique en ligne avec le bouton d&#x27;achat" width="1600" height="1200" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>site-boutique.webp</b></figcaption></figure><figure class="shot" style="--r:3/4"><img src="assets/img/pages/saas-mobile.webp" srcset="assets/img/pages/saas-mobile-800.webp 800w, assets/img/pages/saas-mobile.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Le même logiciel, sur téléphone" width="1600" height="2133" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>saas-mobile.webp</b></figcaption></figure>
+            <figure class="shot" style="--r:4/3"><video src="assets/video/zkilz-app.mp4" poster="assets/img/pages/col-app.webp" autoplay muted loop playsinline preload="metadata" width="1080" height="608" aria-label="Deux écrans d&#x27;une application de réservation sur téléphone"></video></figure><figure class="shot" style="--r:3/4"><img src="assets/img/pages/site-mobile.webp" srcset="assets/img/pages/site-mobile-800.webp 800w, assets/img/pages/site-mobile.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Un site vu sur téléphone, avec le menu ouvert" width="1600" height="2133" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>site-mobile.webp</b></figcaption></figure><figure class="shot" style="--r:4/3"><img src="assets/img/pages/site-boutique.webp" srcset="assets/img/pages/site-boutique-800.webp 800w, assets/img/pages/site-boutique.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Une fiche produit de boutique en ligne avec le bouton d&#x27;achat" width="1600" height="1200" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>site-boutique.webp</b></figcaption></figure><figure class="shot" style="--r:3/4"><img src="assets/img/pages/saas-mobile.webp" srcset="assets/img/pages/saas-mobile-800.webp 800w, assets/img/pages/saas-mobile.webp 1600w" sizes="(max-width: 980px) 92vw, 50vw" alt="Le même logiciel, sur téléphone" width="1600" height="2133" loading="lazy" decoding="async"><figcaption class="shot-ph" aria-hidden="true"><span>Image à venir</span><b>saas-mobile.webp</b></figcaption></figure>
           </div>
         </div>
       </div>
@@ -737,16 +779,16 @@
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
   <script src="assets/vendor/DrawSVGPlugin.min.js"></script>
   <script src="assets/vendor/lenis.min.js"></script>
-  <script src="assets/js/nav.js?v=99eb37c2"></script>
+  <script src="assets/js/nav.js?v=96724730"></script>
   <script src="assets/js/fx.js?v=3fe59438"></script>
-  <script src="assets/js/main.js?v=7f200498"></script>
-  <script src="assets/js/scenes.js?v=57a049f0"></script>
+  <script src="assets/js/main.js?v=25a146ba"></script>
+  <script src="assets/js/scenes.js?v=23f3db2c"></script>
   <script src="assets/js/pages.js?v=2df058b7"></script>
   <script src="assets/js/reel.js?v=9d6ca357"></script>
   <script src="assets/js/motion.js?v=3804f193"></script>
   <script src="assets/js/sky.js?v=9ca920f4"></script>
   <script src="assets/js/deco.js?v=42fc8888"></script>
-  <script src="assets/js/bird.js?v=b28561c5"></script>
+  <script src="assets/js/bird.js?v=0cfdf6d2"></script>
   <script src="assets/js/moumous.js?v=9df34ce2"></script>
   <script src="assets/js/agent.js?v=a99a271b"></script>
 </body>

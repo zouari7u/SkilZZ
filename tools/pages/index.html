@@ -105,15 +105,40 @@
       </div>
     </section>
 
-    <!-- BANDEAU DES SERVICES ============================================ -->
-    <div class="strip" id="strip" aria-label="Ce que fait le studio">
-      <div class="strip-track">
-        <ul>
-          <li>Sites vitrines</li><li>E-commerce</li><li>Applications iOS et Android</li><li>SaaS</li>
-          <li>Outils métier</li><li>Audit de vos outils</li><li>Passage au sur mesure</li><li>Intégrations</li>
-        </ul>
+    <!-- Invitation à descendre : une goutte glisse le long d'un fil et
+         s'éteint en rond dans l'eau. Fixée en bas de l'écran tant qu'on
+         n'a pas commencé à descendre (assets/js/scenes.js). -->
+    <a href="#strip" class="scroll-cue" id="scrollCue" aria-label="Descendre vers la suite de la page">
+      <span class="scroll-cue-word" aria-hidden="true">Défiler</span>
+      <span class="scroll-cue-line" aria-hidden="true"><i></i></span>
+      <span class="scroll-cue-ring" aria-hidden="true"></span>
+    </a>
+
+    <!-- INDEX DES SERVICES ============================================== -->
+    <nav class="strip" id="strip" aria-label="Services du studio">
+      <div class="strip-inner">
+        <a class="strip-item" href="site-web.html">
+          <span class="strip-top"><span class="strip-num">01</span><svg class="strip-arr" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <strong class="strip-name">Sites web</strong>
+          <span class="strip-desc">Vitrines, e-commerce, back-office</span>
+        </a>
+        <a class="strip-item" href="application-mobile.html">
+          <span class="strip-top"><span class="strip-num">02</span><svg class="strip-arr" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <strong class="strip-name">Applications mobiles</strong>
+          <span class="strip-desc">iOS, Android, prototypes cliquables</span>
+        </a>
+        <a class="strip-item" href="saas.html">
+          <span class="strip-top"><span class="strip-num">03</span><svg class="strip-arr" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <strong class="strip-name">SaaS &amp; outils métier</strong>
+          <span class="strip-desc">Logiciels en ligne, intégrations</span>
+        </a>
+        <a class="strip-item" href="conseil.html">
+          <span class="strip-top"><span class="strip-num">04</span><svg class="strip-arr" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <strong class="strip-name">Conseil &amp; transition</strong>
+          <span class="strip-desc">Audit, passage au sur mesure</span>
+        </a>
       </div>
-    </div>
+    </nav>
 
     <!-- CE QU'ON FABRIQUE : deux rangées d'images qui défilent ========== -->
     <section class="collage-sec" id="travaux">

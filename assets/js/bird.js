@@ -425,10 +425,12 @@
 
   // =========================================================================
   // LE PLONGEON (section Réalisation) : il vole au-dessus du cercle, fait du
-  // sur-place en visant, puis le défilement pilote son piqué jusqu'à ce que
-  // le bec entre au centre. Plus loin, il ressort de l'eau et repart.
+  // sur-place en visant, puis le défilement pilote son piqué en courbe, avec
+  // de vrais battements d'ailes orientés dans l'axe du plongeon, jusqu'à ce
+  // que le bec perce le centre de l'eau. Plus loin, il ressort et repart.
   // =========================================================================
-  var TIP = { x: 283, y: 120 }, DIVE = 64, HOVER_T = -14;
+  var TIP = { x: 283, y: 120 }, HOVER_T = -14;
+  var DIVE_FLAP = ['up', 'mid', 'down', 'down2', 'upAlt', 'rise'];
   // position des pattes pour que la pointe du bec soit en T, corps tourné de θ
   function footForTip(T, th) {
     var r = th * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
@@ -437,12 +439,38 @@
     var lx = T.x - ox - (vx * c - vy * s), ly = T.y - oy - (vx * s + vy * c);
     return { x: lx + W * FOOT.x / CELL.w, y: ly + H * FOOT.y / CELL.h };
   }
-  var BACK = { x: -Math.cos(DIVE * Math.PI / 180), y: -Math.sin(DIVE * Math.PI / 180) };
-  function diveTip(k) {
-    var C = mode.center(), d = mode.radius() + W * .55;
-    return { x: C.x + BACK.x * d * k, y: C.y + BACK.y * d * k };
+  function diveGeom() {
+    var C = mode.center(), r = mode.radius();
+    var dist = r + Math.max(W * 1.45, Math.min(250, window.innerHeight * .25));
+    var a0 = 58 * Math.PI / 180;
+    var navEl = document.getElementById('nav'), navB = navEl ? navEl.getBoundingClientRect().bottom : 0;
+    var minY = window.scrollY + navB + H * .65;
+    var p0 = { x: Math.max(W * .7, C.x - Math.cos(a0) * dist), y: Math.max(minY, C.y - Math.sin(a0) * dist) };
+    var p1 = { x: p0.x + (C.x - p0.x) * .64, y: Math.max(minY - 12, p0.y - Math.min(46, dist * .16)) };
+    return { p0: p0, p1: p1, p2: C, r: r, dist: dist };
   }
-  function hoverFoot() { return footForTip(diveTip(1), HOVER_T); }
+  function diveAt(g, u) {
+    var mt = 1 - u;
+    var x = mt * mt * g.p0.x + 2 * mt * u * g.p1.x + u * u * g.p2.x;
+    var y = mt * mt * g.p0.y + 2 * mt * u * g.p1.y + u * u * g.p2.y;
+    var tx = 2 * mt * (g.p1.x - g.p0.x) + 2 * u * (g.p2.x - g.p1.x);
+    var ty = 2 * mt * (g.p1.y - g.p0.y) + 2 * u * (g.p2.y - g.p1.y);
+    return { x: x, y: y, ang: Math.atan2(ty, tx) * 180 / Math.PI };
+  }
+  function hoverFoot() { return footForTip(diveGeom().p0, HOVER_T); }
+  function diveFlapApply(p) {
+    if (p >= .88) {
+      frame('level');                                // ailes collées juste à l'entrée dans l'eau
+      gsap.set(bob, { y: 0, rotation: 0, scaleX: 1.09, scaleY: .93 });
+      return;
+    }
+    var ph = (p * 3.2 + (mode.phase || 0)) % 1;
+    if (ph < 0) ph += 1;
+    frame(DIVE_FLAP[Math.floor(ph * DIVE_FLAP.length) % DIVE_FLAP.length]);
+    var lift = -Math.sin(ph * Math.PI * 2) * 3.2;
+    var stretch = 1 + Math.max(0, p - .5) * .22;
+    gsap.set(bob, { y: lift, rotation: 0, scaleX: stretch, scaleY: 1 / Math.sqrt(stretch) });
+  }
   function diveStart(center, radius) {
     if (reduce || mode) return;
     chase = null;
@@ -451,7 +479,7 @@
     stopRhythm(); stopIdle();
     var perched = gait === 'off' || gait === 'frozen';
     flying = true; lock = null; queued = null; current = null; ready = true;
-    mode = { center: center, radius: radius, p: 0, ready: false };
+    mode = { center: center, radius: radius, p: 0, ready: false, phase: 0, trailOn: false };
     gsap.set(root, { opacity: 1 });
     var tl = mode.tl = flight = gsap.timeline({ onComplete: function () { flight = null; if (mode) mode.ready = true; } });
     if (perched) takeoff(tl, 0); else tl.add(function () { setGait('flap'); });
@@ -467,30 +495,51 @@
     if (!mode) return;
     mode.p = p;
     if (p <= 0) {
-      if (mode.ready) { setGait('hover'); gsap.set(root, { opacity: 1 }); gsap.set(spr, { scale: 1 }); gsap.set(tilt, { rotation: HOVER_T }); tiltNow = HOVER_T; }
+      if (mode.trailOn) { mode.trailOn = false; fadeTrail(); }
+      if (mode.ready) {
+        setGait('hover');
+        gsap.set(root, { opacity: 1 });
+        gsap.set(spr, { scale: 1 });
+        gsap.set(bob, { y: 0, rotation: 0, scaleX: 1, scaleY: 1 });
+        gsap.set(tilt, { rotation: HOVER_T });
+        tiltNow = HOVER_T;
+      }
       return;
     }
     if (!mode.ready) { if (mode.tl) mode.tl.kill(); flight = null; mode.ready = true; stopRhythm(); fadeTrail(); }
     setGait('frozen');
-    frame(p < .1 ? 'upFeet' : 'level');            // dernier coup d'aile, puis ailes collées
-    facing = 1; gsap.set(flip, { scaleX: 1 }); gsap.set(bob, { y: 0, rotation: 0, scaleX: 1, scaleY: 1 });
-    var turn = Math.min(1, p / .3), th = HOVER_T + (DIVE - HOVER_T) * (1 - (1 - turn) * (1 - turn));
+    facing = 1; gsap.set(flip, { scaleX: 1 });
+    var g = diveGeom();
+    var u = p * (.35 + .65 * p);                     // accélération fluide dans la courbe
+    var pt = diveAt(g, u);
+    var blend = Math.min(1, p / .14);
+    var th = HOVER_T + (pt.ang - HOVER_T) * (1 - (1 - blend) * (1 - blend));
     tiltNow = th; gsap.set(tilt, { rotation: th });
-    var k = 1 - p * p;                               // il accélère en piquant
-    var f = footForTip(diveTip(k), th);
+    diveFlapApply(p);
+    var f = footForTip(pt, th);
     pos.x = f.x; pos.y = f.y; place();
     // une fois le bec dans l'eau, il s'enfonce : il rapetisse et s'efface
-    var r = mode.radius(), inside = Math.max(0, Math.min(1, 1 - (r + W * .55) * k / r));
-    gsap.set(spr, { scale: 1 - .5 * inside, transformOrigin: (TIP.x / CELL.w * 100) + '% ' + (TIP.y / CELL.h * 100) + '%' });
-    gsap.set(root, { opacity: p >= .985 ? 0 : 1 - .85 * Math.pow(inside, 1.4) });
+    var dCenter = Math.hypot(g.p2.x - pt.x, g.p2.y - pt.y);
+    var inside = Math.max(0, Math.min(1, 1 - dCenter / Math.max(1, g.r * 1.15)));
+    gsap.set(spr, { scale: 1 - .52 * inside, transformOrigin: (TIP.x / CELL.w * 100) + '% ' + (TIP.y / CELL.h * 100) + '%' });
+    gsap.set(root, { opacity: p >= .985 ? 0 : 1 - .88 * Math.pow(inside, 1.35) });
+    // traînée courbe qui accompagne le piqué puis s'efface à l'entrée dans l'eau
+    if (window.DrawSVGPlugin) {
+      if (!mode.trailOn) { mode.trailOn = true; sizeTrail(); gsap.killTweensOf(trail); }
+      trail.setAttribute('d', 'M' + g.p0.x.toFixed(1) + ' ' + g.p0.y.toFixed(1) + ' Q' + g.p1.x.toFixed(1) + ' ' + g.p1.y.toFixed(1) + ' ' + g.p2.x.toFixed(1) + ' ' + g.p2.y.toFixed(1));
+      var pct = u * 100;
+      gsap.set(trail, { opacity: (1 - inside) * .85, drawSVG: Math.max(0, pct - 28) + '% ' + pct + '%' });
+    }
   }
   function diveEnd() {
     if (!mode) return;
     if (mode.tl) mode.tl.kill();
     var under = mode.p >= .985;
     mode = null; flight = null; flying = false;
+    fadeTrail();
     // il ressort de l'eau : il grandit en remontant
     gsap.set(root, { opacity: 1 });
+    gsap.set(bob, { y: 0, rotation: 0, scaleX: 1, scaleY: 1 });
     if (under) gsap.fromTo(spr, { scale: .5 }, { scale: 1, duration: .5, ease: 'back.out(1.6)' });
     else gsap.set(spr, { scale: 1 });
     normTilt();
@@ -816,6 +865,10 @@
     if (reduce) return;
     if (mode) {
       if ((mode.ready || mode.hovering) && mode.p <= 0) { var h = hoverFoot(); pos.x = h.x; pos.y = h.y; place(); }
+      else if (mode.ready && mode.p > 0 && mode.p < .88) {
+        mode.phase = ((mode.phase || 0) + Math.min(.05, (deltaMs || 16) / 1000) * 3.8) % 1;
+        diveFlapApply(mode.p);
+      }
       return;
     }
     if (flying) { if (trk) place(); return; }

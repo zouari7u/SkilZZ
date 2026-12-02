@@ -290,25 +290,11 @@
   if (field) for (var i = 0; i < (window.innerWidth < 640 ? 4 : 8); i++) spawn(true);
 
   // =========================================================================
-  // BANDEAU : défile en continu, accélère avec la vitesse de défilement
+  // INDEX DES SERVICES : apparition légère au défilement
   // =========================================================================
-  var strip = document.getElementById('strip');
-  if (strip) {
-    var track = strip.querySelector('.strip-track');
-    var list = track.querySelector('ul');
-    while (track.offsetWidth < window.innerWidth * 2.2) track.appendChild(list.cloneNode(true));
-    var unit = list.offsetWidth, pos = 0, boost = 0, dir = 1;
-    gsap.ticker.add(function (t, dt) {
-      pos -= (0.045 + boost) * dt * dir;
-      if (pos <= -unit) pos += unit;
-      if (pos > 0) pos -= unit;
-      gsap.set(track, { x: pos });
-      boost *= .92;
-    });
-    ScrollTrigger.create({ trigger: strip, start: 'top bottom', end: 'bottom top', onUpdate: function (self) {
-      dir = self.direction;
-      boost = Math.min(.6, Math.abs(self.getVelocity()) / 4000);
-    } });
+  var stripItems = document.querySelectorAll('#strip .strip-item');
+  if (stripItems.length) {
+    gsap.from(stripItems, { y: 14, opacity: 0, duration: .7, stagger: .07, ease: EASE, scrollTrigger: { trigger: '#strip', start: 'top 90%' } });
   }
 
   // =========================================================================
@@ -467,9 +453,9 @@
         : { trigger: pin, start: 'top 85%', end: 'top 5%', scrub: 1 }
     });
     tl.fromTo('#workBubble', { scale: .06 }, { scale: 1, duration: 1, ease: 'power2.in' }, 0)
-      // il pique vers le centre, bec en avant, et disparaît dans l'eau
-      .to(dive, { p: 1, duration: .28, ease: 'none', onUpdate: function () { if (diving && kf()) kf().diveTo(dive.p); } }, 0)
-      .fromTo(splash, { scale: .3, opacity: .9 }, { scale: 2.6, opacity: 0, duration: .3, ease: 'power2.out', immediateRender: false }, .27)
+      // il pique en courbe vers le centre en battant des ailes, puis perce l'eau
+      .to(dive, { p: 1, duration: .36, ease: 'none', onUpdate: function () { if (diving && kf()) kf().diveTo(dive.p); } }, 0)
+      .fromTo(splash, { scale: .3, opacity: .9 }, { scale: 2.8, opacity: 0, duration: .32, ease: 'power2.out', immediateRender: false }, .34)
       .from('.case-copy > *', { y: 50, opacity: 0, duration: .4, stagger: .07, ease: 'power3.out' }, .75)
       .from('#caseBrowser', { y: 140, rotationX: 28, scale: .82, opacity: 0, duration: .6, ease: 'power3.out' }, .8)
       .from('#casePhone', { y: 220, rotation: 10, opacity: 0, duration: .6, ease: 'power3.out' }, .92)
