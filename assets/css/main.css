@@ -2154,7 +2154,8 @@ body { background: transparent; }
   .agent-typing i { opacity: .7; }
   .agent-w { opacity: 1; }
 }
-@media (max-width: 640px) { .agent-chips { padding-left: 16px; } }
+.agent-log > .agent-chips { padding: 2px 0 6px 34px; flex: none; }
+@media (max-width: 640px) { .agent-log > .agent-chips { padding-left: 34px; } }
 /* frise : les losanges seuls (le nom de l'étape est en haut de la mini-page) */
 .demo .reel-keys { margin-top: 0; height: 0; }
 .demo .reel-keys button { height: 22px; margin-top: -11px; font-size: 0; color: transparent; }

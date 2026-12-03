@@ -108,7 +108,8 @@ function shorten(reply) {
 
 function parse(raw, here) {
   let data = null;
-  const txt = String(raw || '').trim();
+  // modèles qui « réfléchissent » (Qwen, gpt-oss) : on retire leur brouillon
+  const txt = String(raw || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
   try { data = JSON.parse(txt); } catch (e) {
     const m = txt.match(/\{[\s\S]*\}/);
     if (m) { try { data = JSON.parse(m[0]); } catch (er) { /* texte brut */ } }
