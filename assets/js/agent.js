@@ -32,7 +32,7 @@
   var head = fab.querySelector('.agent-fab-av img');      // l'avatar de la pastille
   var peekHead = document.getElementById('agentAv');       // l'avatar de l'en-tête
   var ENDPOINT = (panel.dataset.endpoint || '').trim();
-  try { if (sessionStorage.getItem('skz-agent-off')) ENDPOINT = ''; } catch (e) {}
+  try { sessionStorage.removeItem('skz-agent-off'); } catch (e) {}
   var IMG = 'assets/img/mascotte/';
 
   // --- Images facultatives (déposées plus tard : PROMPTS-MASCOTTE.md) -------
@@ -120,6 +120,9 @@
     { re: /^(merci|super|top|parfait|genial|ok|d'accord|cool)\b/,
       reply: "Avec plaisir. Une autre question, ou je prépare votre demande de devis ?",
       chips: [LEAD, 'Comment ça marche ?'] },
+    { re: /(^|\b)(ca va|comment allez|comment vas|tu vas bien|vous allez bien)\b/,
+      reply: "Très bien, merci ! Parlons de votre projet : plutôt un site, une application ou un logiciel ?",
+      chips: ['Un site internet', 'Une application', 'Un logiciel sur mesure'] },
     { re: /^(salut|bonjour|bonsoir|hello|coucou|hey|yo)\b/,
       reply: "Bonjour ! Quel est votre projet : un site, une application, un logiciel ?",
       chips: ['Un site internet', 'Une application', 'Un logiciel sur mesure'] }
@@ -246,6 +249,7 @@
   function setChips(list) {
     state.chips = list || [];
     chipsBox.innerHTML = '';
+    if (state.chips.length) { log.appendChild(chipsBox); scrollLog(); }
     state.chips.forEach(function (c, i) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'agent-chip' + (c === LEAD ? ' agent-chip--lead' : ''); b.textContent = c;
@@ -380,9 +384,12 @@
       var timer = setTimeout(function () { ctrl && ctrl.abort(); }, 12000);
       fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: text, history: history, page: PAGE }), signal: ctrl && ctrl.signal })
         .then(function (r) {
-          // pas de serveur ou pas de clé : réponses de secours pour la session
-          if (r.status === 404 || r.status === 405 || r.status === 503) { ENDPOINT = ''; try { sessionStorage.setItem('skz-agent-off', '1'); } catch (e) {} }
-          return r.json().then(function (d) { if (!d.reply) throw new Error(); return d; });
+          // pas de serveur derrière (hébergement statique) : réponses de secours jusqu'au prochain chargement
+          if (r.status === 404 || r.status === 405) ENDPOINT = '';
+          return r.json().then(function (d) {
+            if (!d.reply) { if (window.console) console.warn('[assistant] IA indisponible :', r.status, d.error || ''); throw new Error(); }
+            return d;
+          });
         })
         .then(function (d) {
           clearTimeout(timer);

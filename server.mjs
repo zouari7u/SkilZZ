@@ -22,6 +22,9 @@ if (existsSync(envFile)) {
 }
 
 const { answer, limited } = await import('./api/_agent.mjs');
+if (typeof fetch !== 'function') {
+  console.error('Node ' + process.version + ' est trop ancien pour l\'assistant IA : installez Node 18 ou plus récent.');
+}
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
